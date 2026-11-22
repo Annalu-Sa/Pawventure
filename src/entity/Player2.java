@@ -12,6 +12,8 @@ import java.awt.Rectangle;
 public class Player2 extends Entity{
 
     KeyHandlerP2 keyP2;
+    public int hasKeyp2 = 0;
+    public boolean hasBoneP2 = false;
 
     //public final int screenX;
     //public final int screenY;
@@ -97,7 +99,7 @@ public class Player2 extends Entity{
 
             //CHECK OBJECT COLLISION
             int objIndex = gp.collisionCheck.checkObject(this);
-            pickUpObject(objIndex);
+            pickUpObjectP2(objIndex);
 
             //SE COLLISION = FALSE, PLAYER PODE MOVER
             if(collisionOn == false){
@@ -260,5 +262,41 @@ public class Player2 extends Entity{
         int screenY = worldY - gp.cameraY + gp.screenHeight / 2;
 
         g2.drawImage(image, screenX, screenY, gp.charSize, gp.charSize, null);
+    }
+
+    public void pickUpObjectP2(int i) {
+
+        if(i != 999) {
+
+            String objectName = gp.obj[i].name;
+
+            switch(objectName) {
+
+                case "Key":
+                    gp.playSE(1);
+                    hasKeyp2++;
+                    gp.obj[i] = null;
+                    gp.ui.showMessage("Player 2 pegou uma chave!");
+                    break;
+
+                case "Door":
+                    if(hasKeyp2 > 0){
+                        gp.playSE(3);
+                        gp.obj[i] = null;
+                        hasKeyp2--;
+                        gp.ui.showMessage("Porta destrancada!");
+                    }else{
+                        gp.ui.showMessage("Porta trancada, precisa de chave!");
+                    }
+                    break;
+                case "Chest":
+                    hasBoneP2 = true;
+                    gp.ui.gameFinished = true;
+                    gp.stopMusic();
+                    gp.playSE(4);
+                    break;
+
+            }
+        }
     }
 }

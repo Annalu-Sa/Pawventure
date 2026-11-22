@@ -18,8 +18,6 @@ public class Entity {
 
     public GamePanel gp;
 
-    int hasKey = 0;
-
     //BufferedImage usamos pra guardar e usar nossas imgs
     public BufferedImage right1, right2, right3, right4,
                          left1, left2, left3, left4,
@@ -34,37 +32,8 @@ public class Entity {
     public boolean collisionOn = false;
 
     public Entity(GamePanel gp) {
+
         this.gp = gp;
     }
 
-    public void pickUpObject(int i) {
-
-    if(i != 999) {
-
-        String objectName = gp.obj[i].name;
-
-        switch(objectName) {
-
-            case "Key":
-                hasKey++;
-                gp.obj[i] = null;
-                break;
-
-            case "Door":
-                if(hasKey > 0){
-                    gp.obj[i] = null;
-                    hasKey--;
-                }
-                
-                break;
-
-            case "Door1":
-                if(hasKey > 0){
-                    gp.obj[i] = null;
-                   hasKey--;
-                }
-                break;
-        }
-    }
-}
 }

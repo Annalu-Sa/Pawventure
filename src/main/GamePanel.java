@@ -16,7 +16,6 @@ public class GamePanel extends JPanel implements Runnable{
     final int originalTitleSize = 16;//16x16 title: tamanho default
     final int scale = 3;//reajustar a escala do pixel pra nao ficar minusculo na tela
     public final int tileSize = originalTitleSize * scale;//48x48 pixels: 3*16
-
     public final int maxScreenCol = 16;// 28 colunas * 48 pixels  por tile   = 1344  ***alteração Largura: 16 × 48 = 768 pixels.
     public final int maxScreenRow = 12;//16 fileiras * 48 pixels = 768               ***alteraçãoAltura: 12 × 48 = 576 pixels.
 
@@ -24,17 +23,14 @@ public class GamePanel extends JPanel implements Runnable{
     public final int originalCharSize = 32;//precisa ser public pra acessar de outro package
     public final int charSize = originalCharSize * scale;//32*3 = 96 pixels na tela pro charracter
 
-    //TAMANHO DA TELA DO JOGO:
-    // public final int screenWidth = 85 * maxScreenCol;//85x28 = 2380 pixels = comp de um notebook médio
-    // public final int screenHeight = 64 * maxScreenRow;//64x16 = 1024 pixels = alt de um notebook médio
     // TAMANHO DA TELA DO JOGO:
     public final int screenWidth = tileSize * maxScreenCol;
     public final int screenHeight = tileSize * maxScreenRow;
 
-
     //WORLD SETTINGS
     public final int maxWorldCol = 50;
     public final int maxWorldRow = 50;
+    //Usado para a câmera:
     public final int worldWidth = tileSize * maxWorldCol;
     public final int worldHeight = tileSize * maxWorldRow;
 
@@ -44,18 +40,21 @@ public class GamePanel extends JPanel implements Runnable{
     //FPS
     int FPS = 60;
 
+    //SYSTEM
     TileManager tileM = new TileManager(this);
     KeyHandlerP1 keyP1 = new KeyHandlerP1();
     KeyHandlerP2 keyP2 = new KeyHandlerP2();
-    //VAMOS CRIAR O TEMPO DO JOGO(GAME CLOCK): tempo precisa rodar no jogo como na vida real
-    Thread gameThread;
+    Sound music = new Sound();
+    Sound sound = new Sound();
     public CollisionChecker collisionCheck = new CollisionChecker(this);
     public AssetSetter aSetter = new AssetSetter(this);
+    public UI ui = new UI(this);
+    Thread gameThread;
+
+    //ENTITY & OBJECT
     public Player1 player1 = new Player1(this, keyP1);
     public Player2 player2 = new Player2(this, keyP2);
     public SuperObject obj[] = new SuperObject[10];//podemos apresentar(display) até 10 objs ao msm tempo
-
-
 
     //CONSTRUTOR DO GamePanel
     public GamePanel() {
@@ -68,9 +67,9 @@ public class GamePanel extends JPanel implements Runnable{
         this.setFocusable(true);//com isso, GamePanel "foca" em receber tecla (key input)
     }
     
-    public void setupGame (){ 
-
+    public void setupGame (){
         aSetter.setObject();
+        playMusic(0);
     }
     
     //INICIALIZANDO A THREAD
@@ -168,9 +167,25 @@ public class GamePanel extends JPanel implements Runnable{
             }
         }
 
+        //PLAYERS
         player1.draw(g2);
         player2.draw(g2);
 
+        //UI
+        ui.draw(g2);
+
         g2.dispose();
+    }
+    public void playMusic(int i){
+        music.setFile(i);
+        music.play();
+        music.loop();
+    }
+    public void stopMusic(){
+        music.stop();
+    }
+    public void playSE(int i){//playSE = play Sound Effect
+        sound.setFile(i);
+        sound.play();
     }
 }

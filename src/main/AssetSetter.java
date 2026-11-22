@@ -3,6 +3,7 @@ package main;
 import object.OBJ_Key;
 import object.OBJ_Chest;
 import object.OBJ_Door;
+import object.OBJ_OssoSagrado;
 
 public class AssetSetter {
     
@@ -31,21 +32,22 @@ public class AssetSetter {
         gp.obj[3].worldX = 12 * gp.tileSize;//coluna
         gp.obj[3].worldY = 22 * gp.tileSize;//fileira
 
-
         //Segunda porta
-        gp.obj[5] = new OBJ_Door();
-        gp.obj[5].worldX = 9 * gp.tileSize;//coluna
-        gp.obj[5].worldY = 28 * gp.tileSize;//fileira
-
+        gp.obj[4] = new OBJ_Door();
+        gp.obj[4].worldX = 9 * gp.tileSize;//coluna
+        gp.obj[4].worldY = 28 * gp.tileSize;//fileira
 
         //Terceira porta
-        gp.obj[7] = new OBJ_Door();
-        gp.obj[7].worldX = 9 * gp.tileSize;//coluna
-        gp.obj[7].worldY = 11 * gp.tileSize;//fileira
+        gp.obj[5] = new OBJ_Door();
+        gp.obj[5].worldX = 9 * gp.tileSize;//coluna
+        gp.obj[5].worldY = 11 * gp.tileSize;//fileira
 
+        gp.obj[6] = new OBJ_Chest();
+        gp.obj[6].worldX = 10 * gp.tileSize;//coluna
+        gp.obj[6].worldY = 7 * gp.tileSize;//fileira
 
-        gp.obj[9] = new OBJ_Chest();
-        gp.obj[9].worldX = 10 * gp.tileSize;//coluna
-        gp.obj[9].worldY = 7 * gp.tileSize;//fileira
+//        gp.obj[7] = new OBJ_OssoSagrado();
+//        gp.obj[7].worldX = 10 * gp.tileSize;//coluna
+//        gp.obj[7].worldY = 7 * gp.tileSize;//fileira
     }
 }
