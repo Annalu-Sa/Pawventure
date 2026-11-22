@@ -53,7 +53,7 @@ public class GamePanel extends JPanel implements Runnable{
     public AssetSetter aSetter = new AssetSetter(this);
     public Player1 player1 = new Player1(this, keyP1);
     public Player2 player2 = new Player2(this, keyP2);
-    public SuperObject obj[] = new SuperObject[10];
+    public SuperObject obj[] = new SuperObject[10];//podemos apresentar(display) até 10 objs ao msm tempo
 
 
 

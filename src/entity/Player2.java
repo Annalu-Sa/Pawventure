@@ -22,12 +22,12 @@ public class Player2 extends Entity{
 
         //Rectangle(x, y, width, height)
         solidArea = new Rectangle();
-        solidArea.x =32;
-        solidArea.y = 64;
+        solidArea.x =36;
+        solidArea.y = 72;
         solidAreaDefaultX =  solidArea.x;
         solidAreaDefaultY =  solidArea.y;
-        solidArea.width = 32;
-        solidArea.height = 32;
+        solidArea.width = 24;
+        solidArea.height = 24;
 
         setDefaultValues();
         getPlayerImage();
