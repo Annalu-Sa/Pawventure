@@ -5,6 +5,11 @@ import java.awt.event.KeyListener;
 
 public class KeyHandlerP2 implements KeyListener{
     public boolean upPressed, downPressed, leftPressed, rightPressed;
+
+    //DEBUG 
+    boolean checkDrawTime = false;
+
+
     @Override
     public void keyTyped(KeyEvent e) {}
 
@@ -29,6 +34,17 @@ public class KeyHandlerP2 implements KeyListener{
         if(code == KeyEvent.VK_L){
             teleportPressed = true;
         }
+
+        //DEBUG
+        if(code == KeyEvent.VK_T){
+            if(checkDrawTime == false){
+                checkDrawTime = true;
+            }
+            else if (checkDrawTime == true){
+                checkDrawTime = false;
+            }
+        }
+        
     }
 
     @Override

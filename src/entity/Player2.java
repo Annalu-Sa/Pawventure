@@ -2,6 +2,8 @@ package entity;
 
 import main.GamePanel;
 import main.KeyHandlerP2;
+import main.UtilityTool;
+
 import java.awt.Graphics2D;
 import java.awt.Color;
 import java.awt.image.BufferedImage;
@@ -42,38 +44,52 @@ public class Player2 extends Entity{
     }
 
     public void getPlayerImage(){
-        try{
             //aqui player 2 é o ladino-> pensar em como fazer um seletor de personagem
-            up1 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoBack1.png"));
-            up2 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoBack2.png"));
-            up3 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoBack3.png"));
-            up4 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoBack4.png"));
-            up5 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoBack5.png"));
-            up6 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoBack6.png"));
-            up7 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoBack7.png"));
-            up8 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoBack8.png"));
+        up1 = setup("LadinoBack1");
+        up2 = setup("LadinoBack2");
+        up3 = setup("LadinoBack3");
+        up4 = setup("LadinoBack4");
+        up5 = setup("LadinoBack5");
+        up6 = setup("LadinoBack6");
+        up7 = setup("LadinoBack7");
+        up8 = setup("LadinoBack8");
 
-            down1 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoFront1.png"));
-            down2 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoFront2.png"));
-            down3 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoFront3.png"));
-            down4= ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoFront4.png"));
-            down5 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoFront5.png"));
-            down6 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoFront6.png"));
-            down7 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoFront7.png"));
-            down8 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoFront8.png"));
+        down1 = setup("LadinoFront1");
+        down2 = setup("LadinoFront2");
+        down3 = setup("LadinoFront3");
+        down4 = setup("LadinoFront4");
+        down5 = setup("LadinoFront5");
+        down6 = setup("LadinoFront6");
+        down7 = setup("LadinoFront7");
+        down8 = setup("LadinoFront8");
 
-            right1 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoRight1.png"));
-            right2 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoRight2.png"));
-            right3 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoRight3.png"));
-            right4 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoRight4.png"));
+        right1 = setup("LadinoRight1");
+        right2 = setup("LadinoRight2");
+        right3 = setup("LadinoRight3");
+        right4 = setup("LadinoRight4");
 
-            left1 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoLeft1.png"));
-            left2 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoLeft2.png"));
-            left3 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoLeft3.png"));
-            left4 = ImageIO.read(getClass().getResourceAsStream("/ladino/LadinoLeft4.png"));
-        }catch(IOException e ){
+        left1 = setup("LadinoLeft1");
+        left2 = setup("LadinoLeft2");
+        left3 = setup("LadinoLeft3");
+        left4 = setup("LadinoLeft4");
+        
+    }
+
+    public BufferedImage setup(String imageName){
+        UtilityTool uTool = new UtilityTool();
+        BufferedImage image = null;
+
+        try{
+
+            image = ImageIO.read(getClass().getResourceAsStream("/Ladino/" + imageName + ".png"));
+            image = uTool.scaleImage(image, gp.charSize, gp.charSize);
+
+
+        }catch(IOException e){
             e.printStackTrace();
         }
+
+        return image;
     }
 
     public void update(){
@@ -261,7 +277,7 @@ public class Player2 extends Entity{
         int screenX = worldX - gp.cameraX + gp.screenWidth / 2;
         int screenY = worldY - gp.cameraY + gp.screenHeight / 2;
 
-        g2.drawImage(image, screenX, screenY, gp.charSize, gp.charSize, null);
+        g2.drawImage(image, screenX, screenY, null);
     }
 
     public void pickUpObjectP2(int i) {

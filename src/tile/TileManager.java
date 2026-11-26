@@ -1,12 +1,14 @@
 package tile;
 
 import main.GamePanel;
+import main.UtilityTool;
 
 import java.awt.Graphics2D;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.awt.image.BufferedImage;
 
 import javax.imageio.ImageIO;
 
@@ -27,28 +29,26 @@ public class TileManager {
     }
 
     public void getTileImage(){
-        System.out.println(getClass().getResource("/tiles/grass.png"));
+
+            setup(0, "grass", false);
+            setup(1, "wall", true);
+            setup(2, "water", true);
+            setup(3, "earth", false);
+            setup(4, "tree", true);
+            setup(5, "sand", false);
+
+        
+    }
+
+    public void setup(int index, String imageName, boolean collision){
+        UtilityTool uTool = new UtilityTool();
+
         try{
-            tile[0] = new Tile();//grass
-            tile[0].image = ImageIO.read(getClass().getResourceAsStream("/tiles/grass.png"));
 
-            tile[1] = new Tile();//wall
-            tile[1].image = ImageIO.read(getClass().getResourceAsStream("/tiles/wall.png"));
-            tile[1].collision = true;
-
-            tile[2] = new Tile();//water
-            tile[2].image = ImageIO.read(getClass().getResourceAsStream("/tiles/water.png"));
-            tile[2].collision = true;
-
-            tile[3] = new Tile();//earth
-            tile[3].image = ImageIO.read(getClass().getResourceAsStream("/tiles/earth.png"));
-
-            tile[4] = new Tile();//tree
-            tile[4].image = ImageIO.read(getClass().getResourceAsStream("/tiles/tree.png"));
-            tile[4].collision = true;
-
-            tile[5] = new Tile();//sand
-            tile[5].image = ImageIO.read(getClass().getResourceAsStream("/tiles/sand.png"));
+            tile[index] = new Tile();
+            tile[index].image = ImageIO.read(getClass().getResourceAsStream("/tiles/" + imageName +".png"));
+            tile[index].image = uTool.scaleImage(tile[index].image, gp.tileSize, gp.tileSize);
+            tile[index].collision = collision; 
 
         }catch(IOException e){
             e.printStackTrace();
@@ -107,7 +107,7 @@ public class TileManager {
                 worldY > gp.cameraY - gp.screenHeight / 2 - gp.tileSize &&
                 worldY < gp.cameraY + gp.screenHeight / 2 + gp.tileSize){
 
-                    g2.drawImage(tile[tileNum].image, screenX, screenY, gp.tileSize, gp.tileSize, null);
+                    g2.drawImage(tile[tileNum].image, screenX, screenY, null);
             }
             
             worldCol ++;

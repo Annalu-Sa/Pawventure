@@ -15,34 +15,34 @@ public class AssetSetter {
 
     //INSTANCIAR OBJETOS E COLOCÁ-LOS NO MAPA
     public void setObject(){
-        gp.obj[0] = new OBJ_Key();
+        gp.obj[0] = new OBJ_Key(gp);
         gp.obj[0].worldX = 23 * gp.tileSize; //COLUNA 23(24-1 pq começa em 0) no WorldMap.txt
         gp.obj[0].worldY = 7 * gp.tileSize; //FILEIRA 7(8-1) no WorldMap.txt
 
-        gp.obj[1] = new OBJ_Key();
+        gp.obj[1] = new OBJ_Key(gp);
         gp.obj[1].worldX = 23 * gp.tileSize;//coluna
         gp.obj[1].worldY = 40 * gp.tileSize;//fileira
     
-        gp.obj[2] = new OBJ_Key();
+        gp.obj[2] = new OBJ_Key(gp);
         gp.obj[2].worldX = 38 * gp.tileSize;//coluna
         gp.obj[2].worldY = 8 * gp.tileSize;//fileira
 
         //Primeira porta
-        gp.obj[3] = new OBJ_Door();
+        gp.obj[3] = new OBJ_Door(gp);
         gp.obj[3].worldX = 12 * gp.tileSize;//coluna
         gp.obj[3].worldY = 22 * gp.tileSize;//fileira
 
         //Segunda porta
-        gp.obj[4] = new OBJ_Door();
+        gp.obj[4] = new OBJ_Door(gp);
         gp.obj[4].worldX = 9 * gp.tileSize;//coluna
         gp.obj[4].worldY = 28 * gp.tileSize;//fileira
 
         //Terceira porta
-        gp.obj[5] = new OBJ_Door();
+        gp.obj[5] = new OBJ_Door(gp);
         gp.obj[5].worldX = 9 * gp.tileSize;//coluna
         gp.obj[5].worldY = 11 * gp.tileSize;//fileira
 
-        gp.obj[6] = new OBJ_Chest();
+        gp.obj[6] = new OBJ_Chest(gp);
         gp.obj[6].worldX = 10 * gp.tileSize;//coluna
         gp.obj[6].worldY = 7 * gp.tileSize;//fileira
 

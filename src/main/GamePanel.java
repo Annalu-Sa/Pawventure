@@ -154,6 +154,12 @@ public class GamePanel extends JPanel implements Runnable{
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D)g;//tem mais funcoes que Graphics
 
+        // DEBUG
+        long drawStart = 0;
+
+        if(keyP1.checkDrawTime || keyP2.checkDrawTime){
+            drawStart = System.nanoTime();
+        }
         
 
         //É necessário desenhar o "chão"(tile) antes do player = é como se fosse um layer
@@ -174,6 +180,18 @@ public class GamePanel extends JPanel implements Runnable{
         //UI
         ui.draw(g2);
 
+        // DEBUG
+        if(keyP1.checkDrawTime || keyP2.checkDrawTime){
+
+            long drawEnd = System.nanoTime();
+            long passed = drawEnd - drawStart;
+
+            g2.setColor(Color.white);
+            g2.drawString("Draw Time: " + passed, 10, 400);
+
+            System.out.println("Draw Time: " + passed);
+        }
+        
         g2.dispose();
     }
     public void playMusic(int i){

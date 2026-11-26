@@ -30,10 +30,10 @@ public class UI {
         this.gp = gp;
 
         ataria_30 = new Font("Ataria", Font.BOLD, 30);
-        OBJ_Key key = new OBJ_Key();
+        OBJ_Key key = new OBJ_Key(gp);
         keyImage = key.image;
 
-        OBJ_OssoSagrado osso = new OBJ_OssoSagrado();
+        OBJ_OssoSagrado osso = new OBJ_OssoSagrado(gp);
         ossoSagrado = osso.image;
     }
 

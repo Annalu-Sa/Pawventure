@@ -2,6 +2,8 @@ package entity;
 
 import main.GamePanel;
 import main.KeyHandlerP1;
+import main.UtilityTool;
+
 import java.awt.Graphics2D;
 import java.awt.Color;
 import java.awt.image.BufferedImage;
@@ -40,37 +42,52 @@ public class Player1 extends Entity{
 
     public void getPlayerImage(){
         //aqui player 1 é o guerreiro-> pensar em como fazer um seletor de personagem
+        
+        up1 = setup("GuerreiroBack1");
+        up2 = setup("GuerreiroBack2");
+        up3 = setup("GuerreiroBack3");
+        up4 = setup("GuerreiroBack4");
+        up5 = setup("GuerreiroBack5");
+        up6 = setup("GuerreiroBack6");
+        up7 = setup("GuerreiroBack7");
+        up8 = setup("GuerreiroBack8");
+
+        down1 = setup("GuerreiroFront1");
+        down2 = setup("GuerreiroFront2");
+        down3 = setup("GuerreiroFront3");
+        down4 = setup("GuerreiroFront4");
+        down5 = setup("GuerreiroFront5");
+        down6 = setup("GuerreiroFront6");
+        down7 = setup("GuerreiroFront7");
+        down8 = setup("GuerreiroFront8");
+
+        right1 = setup("GuerreiroRight1");
+        right2 = setup("GuerreiroRight2");
+        right3 = setup("GuerreiroRight3");
+        right4 = setup("GuerreiroRight4");
+
+        left1 = setup("GuerreiroLeft1");
+        left2 = setup("GuerreiroLeft2");
+        left3 = setup("GuerreiroLeft3");
+        left4 = setup("GuerreiroLeft4");
+    }
+
+
+    public BufferedImage setup(String imageName){
+        UtilityTool uTool = new UtilityTool();
+        BufferedImage image = null;
+
         try{
-            up1 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroBack1.png"));
-            up2 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroBack2.png"));
-            up3 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroBack3.png"));
-            up4 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroBack4.png"));
-            up5 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroBack5.png"));
-            up6 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroBack6.png"));
-            up7 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroBack7.png"));
-            up8 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroBack8.png"));
 
-            down1 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroFront1.png"));
-            down2 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroFront2.png"));
-            down3 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroFront3.png"));
-            down4= ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroFront4.png"));
-            down5 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroFront5.png"));
-            down6 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroFront6.png"));
-            down7 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroFront7.png"));
-            down8 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroFront8.png"));
+            image = ImageIO.read(getClass().getResourceAsStream("/guerreiro/" + imageName + ".png"));
+            image = uTool.scaleImage(image, gp.charSize, gp.charSize);
 
-            right1 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroRight1.png"));
-            right2 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroRight2.png"));
-            right3 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroRight3.png"));
-            right4 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroRight4.png"));
 
-            left1 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroLeft1.png"));
-            left2 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroLeft2.png"));
-            left3 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroLeft3.png"));
-            left4 = ImageIO.read(getClass().getResourceAsStream("/guerreiro/GuerreiroLeft4.png"));
         }catch(IOException e){
             e.printStackTrace();
         }
+
+        return image;
     }
 
     public void update(){
@@ -262,7 +279,7 @@ public class Player1 extends Entity{
         int screenX = worldX - gp.cameraX + gp.screenWidth / 2;
         int screenY = worldY - gp.cameraY + gp.screenHeight / 2;
 
-        g2.drawImage(image, screenX, screenY, gp.charSize, gp.charSize, null);
+        g2.drawImage(image, screenX, screenY, null);
     }
 
     public void pickUpObjectP1(int i) {
