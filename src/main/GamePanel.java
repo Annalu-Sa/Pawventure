@@ -16,8 +16,8 @@ public class GamePanel extends JPanel implements Runnable{
     final int originalTitleSize = 16;//16x16 title: tamanho default
     final int scale = 3;//reajustar a escala do pixel pra nao ficar minusculo na tela
     public final int tileSize = originalTitleSize * scale;//48x48 pixels: 3*16
-    public final int maxScreenCol = 16;// 28 colunas * 48 pixels  por tile   = 1344  ***alteração Largura: 16 × 48 = 768 pixels.
-    public final int maxScreenRow = 12;//16 fileiras * 48 pixels = 768               ***alteraçãoAltura: 12 × 48 = 576 pixels.
+    public final int maxScreenCol = 16;//alteração Largura: 16 × 48 = 768 pixels.
+    public final int maxScreenRow = 12;//alteraçãoAltura: 12 × 48 = 576 pixels.
 
     //TAMANHO DO PERSONAGEM (32x32 pixels)
     public final int originalCharSize = 32;//precisa ser public pra acessar de outro package
@@ -56,6 +56,11 @@ public class GamePanel extends JPanel implements Runnable{
     public Player2 player2 = new Player2(this, keyP2);
     public SuperObject obj[] = new SuperObject[10];//podemos apresentar(display) até 10 objs ao msm tempo
 
+    //GAME STATE
+    public int gameState;
+    public final int playState = 1;
+    public final int pauseState = 2;
+
     //CONSTRUTOR DO GamePanel
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));//define o tamanho dessa classe JPanel
@@ -70,6 +75,7 @@ public class GamePanel extends JPanel implements Runnable{
     public void setupGame (){
         aSetter.setObject();
         playMusic(0);
+        gameState = playState;
     }
     
     //INICIALIZANDO A THREAD
