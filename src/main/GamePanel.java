@@ -1,5 +1,6 @@
 package main;
 
+import entity.Entity;
 import entity.Player1;
 import entity.Player2;
 import tile.TileManager;
@@ -42,8 +43,8 @@ public class GamePanel extends JPanel implements Runnable{
 
     //SYSTEM
     TileManager tileM = new TileManager(this);
-    KeyHandlerP1 keyP1 = new KeyHandlerP1();
-    KeyHandlerP2 keyP2 = new KeyHandlerP2();
+    KeyHandlerP1 keyP1 = new KeyHandlerP1(this);
+    KeyHandlerP2 keyP2 = new KeyHandlerP2(this);
     Sound music = new Sound();
     Sound sound = new Sound();
     public CollisionChecker collisionCheck = new CollisionChecker(this);
@@ -55,7 +56,7 @@ public class GamePanel extends JPanel implements Runnable{
     public Player1 player1 = new Player1(this, keyP1);
     public Player2 player2 = new Player2(this, keyP2);
     public SuperObject obj[] = new SuperObject[10];//podemos apresentar(display) até 10 objs ao msm tempo
-
+    public Entity npc[] = new Entity[10];
     //GAME STATE
     public int gameState;
     public final int playState = 1;
@@ -74,6 +75,7 @@ public class GamePanel extends JPanel implements Runnable{
     
     public void setupGame (){
         aSetter.setObject();
+        aSetter.setNPC();
         playMusic(0);
         gameState = playState;
     }
@@ -116,23 +118,43 @@ public class GamePanel extends JPanel implements Runnable{
 
     //1. metodo UPDATE INFORMATION, como posicao de personagem
     public void update(){
-        player1.update();
+        if(gameState == playState){
 
-        // câmera centrada no centro do sprite do P1
-        cameraX = player1.worldX + charSize / 2; //Somando charSize / 2 à câmera, o centro do sprite do P1 é que fica no centro
-        cameraY = player1.worldY  + charSize / 2;
-        //corrige a camera indo pra fora da tela; impõe um teto(Math.min) e um piso(Math.max)
-        cameraX = Math.max(screenWidth / 2,  Math.min(cameraX, worldWidth  - screenWidth / 2));
-        cameraY = Math.max(screenHeight / 2, Math.min(cameraY, worldHeight - screenHeight / 2));
-        limitPlayer1ToScreen();
+            // PLAYER 1
+            player1.update();
 
-        player2.update();
-        if (keyP2.teleportPressed) {
-            player2.worldX = player1.worldX + charSize/6;   // ao lado do P1, não em cima
-            player2.worldY = player1.worldY;
-            keyP2.teleportPressed = false;                // consome o aperto: 1 tecla = 1 teleporte
+            // CÂMERA
+            cameraX = player1.worldX + charSize / 2;
+            cameraY = player1.worldY + charSize / 2;
+
+            cameraX = Math.max(screenWidth / 2,
+                    Math.min(cameraX, worldWidth - screenWidth / 2));
+
+            cameraY = Math.max(screenHeight / 2,
+                    Math.min(cameraY, worldHeight - screenHeight / 2));
+
+            limitPlayer1ToScreen();
+
+            // PLAYER 2
+            player2.update();
+
+            // TELETRANSPORTE DO PLAYER 2 PARA PERTO DO PLAYER 1
+            if (keyP2.teleportPressed) {
+                player2.worldX = player1.worldX + charSize/6;
+                player2.worldY = player1.worldY;
+
+                keyP2.teleportPressed = false;
+            }
+
+            limitPlayer2ToScreen();
+
+            // NPC
+            for(int i = 0; i < npc.length; i++){
+                if(npc[i] != null){
+                    npc[i].update();
+                }
+            }
         }
-        limitPlayer2ToScreen();   // depois de mover o P2 e de atualizar a câmera
     }
 
     private void limitPlayer2ToScreen(){
@@ -176,6 +198,13 @@ public class GamePanel extends JPanel implements Runnable{
         for(int i = 0; i < obj.length; i++){
             if(obj[i] != null){
                 obj[i].draw(g2, this);
+            }
+        }
+
+        //NPC
+        for(int i = 0; i < npc.length; i++){
+            if(npc[i] != null){
+                npc[i].draw(g2);
             }
         }
 

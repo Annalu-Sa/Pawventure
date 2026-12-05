@@ -18,7 +18,7 @@ public class Player1 extends Entity{
     public boolean hasBoneP1 = false;
 
     public Player1(GamePanel gp, KeyHandlerP1 keyP1){
-        super(gp);
+        super(gp);  //chamando o construtor da superclasse Entity
         this.keyP1 = keyP1;
 
         //Rectangle(x, y, width, height)
@@ -116,6 +116,10 @@ public class Player1 extends Entity{
 
             pickUpObjectP1(objIndex);
 
+            //CHECK NPC COLLISION
+            int npcIndex = gp.collisionCheck.checkEntity(this, gp.npc);
+            interactNPC(npcIndex);
+
             //SE COLLISION = FALSE, PLAYER PODE MOVER
             if(collisionOn == false){
                 switch(direction){
@@ -185,6 +189,11 @@ public class Player1 extends Entity{
 
     }
 
+    public void interactNPC(int i) {
+        if(i != 999) {
+            System.out.println("Player 1 interagiu com NPC");
+        }
+    }
 
     public void draw(Graphics2D g2){
 //        //PLAYER 1(P1)
@@ -285,8 +294,7 @@ public class Player1 extends Entity{
     public void pickUpObjectP1(int i) {
 
         if(i != 999) {
-
-            String objectName = gp.obj[i].name;
+             String objectName = gp.obj[i].name;
 
             switch(objectName) {
 
@@ -314,6 +322,7 @@ public class Player1 extends Entity{
                     gp.playSE(4);
                     break;
             }
+            
         }
     }
 }

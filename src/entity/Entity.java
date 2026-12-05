@@ -3,6 +3,7 @@ package entity;
 import java.awt.image.BufferedImage;
 import java.awt.Rectangle;
 import main.GamePanel;
+import java.awt.Graphics2D;
 
 //CLASSE MÃE DE PLAYER, MONSTRO E NPC CLASS
 public class Entity {
@@ -25,7 +26,7 @@ public class Entity {
                          up1, up2, up3, up4, up5, up6, up7, up8; //back
     public String direction;
 
-    public Rectangle solidArea; //área de colisão do personagem
+    public Rectangle solidArea = new Rectangle(0, 0, 48, 48); //área de colisão do personagem default solid area
 
     public int solidAreaDefaultX, solidAreaDefaultY;
 
@@ -34,6 +35,53 @@ public class Entity {
     public Entity(GamePanel gp) {
 
         this.gp = gp;
+    }
+
+    public void setAction() {
+        
+    }
+    public void update() {
+        setAction(); //o metodo setAction da entity está vazio, mas de NPC class está preenchido
+        //o mesmo metodo tem preferencia para a subclasse
+
+        collisionOn = false;
+        gp.collisionCheck.checkTile(this);
+
+        if (collisionOn == false) {
+            switch (direction) {
+                case "up":
+                    worldY -= speed;
+                    break;
+                case "down":
+                    worldY += speed;
+                    break;
+                case "left":
+                    worldX -= speed;
+                    break;
+                case "right":
+                    worldX += speed;
+                    break;
+            }
+        }
+        spriteCounterLR++;
+            if(spriteCounterLR > 12){
+                if(spriteNumLR == 1){
+                    spriteNumLR = 2;
+                }
+                else if(spriteNumLR == 2){
+                    spriteNumLR = 3;
+                }
+                else if(spriteNumLR == 3){
+                    spriteNumLR = 4;
+                }
+                else if(spriteNumLR == 4){
+                    spriteNumLR = 1;
+                }
+                spriteCounterLR = 0;
+            }
+    }
+    public void draw(Graphics2D g2) {
+
     }
 
 }

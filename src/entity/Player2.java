@@ -117,6 +117,10 @@ public class Player2 extends Entity{
             int objIndex = gp.collisionCheck.checkObject(this);
             pickUpObjectP2(objIndex);
 
+            //CHECK NPC COLLISION
+            int npcIndex = gp.collisionCheck.checkEntity(this, gp.npc);
+            interactNPC(npcIndex);
+
             //SE COLLISION = FALSE, PLAYER PODE MOVER
             if(collisionOn == false){
                 switch(direction){
@@ -184,7 +188,12 @@ public class Player2 extends Entity{
         }
 
     }
-
+    
+    public void interactNPC(int i) {
+        if(i != 999) {
+            System.out.println("Player 2 interagiu com NPC");
+        }
+    }
 
     public void draw(Graphics2D g2){
 //        //PLAYER 2(P2)
@@ -313,6 +322,7 @@ public class Player2 extends Entity{
                     break;
 
             }
+            
         }
     }
 }

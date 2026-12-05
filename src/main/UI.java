@@ -15,6 +15,8 @@ import java.text.DecimalFormat;
 public class UI {
 
     GamePanel gp;
+    Graphics2D g2;
+
     Font ataria_30;
     BufferedImage keyImage;
     BufferedImage ossoSagrado;
@@ -41,52 +43,93 @@ public class UI {
         message = text;
         messageOn = true;
     }
-    public void draw(Graphics2D g2){
+    
+public void draw(Graphics2D g2){
 
-        if(gameFinished == true){
-            g2.setFont(ataria_30);
-            g2.setColor(Color.yellow);
+    this.g2 = g2;
 
-            int x = gp.screenWidth/2;
-            int y = gp.screenHeight/2;
-            g2.drawImage(ossoSagrado, gp.tileSize*5, gp.tileSize*5, x, y, null);
+    g2.setFont(ataria_30);
+    g2.setColor(Color.white);
 
-            g2.setFont(g2.getFont().deriveFont(40F));
-            g2.drawString("Parabéns!", 200, 460);
+    // GAME FINISHED
+    if(gameFinished == true){
 
-            g2.setFont(g2.getFont().deriveFont(30F));
-            g2.drawString(" Você achou o Osso Sagrado!", 160, 500);
+        g2.setFont(ataria_30);
+        g2.setColor(Color.yellow);
 
-            g2.setFont(g2.getFont().deriveFont(20F));
-            g2.drawString("Seu tempo de jogo é:" + dFormat.format(playTime), 180, 540);
+        int x = gp.screenWidth/2;
+        int y = gp.screenHeight/2;
 
-            gp.gameThread = null;//pára a thread
-        }
-        else{
-            g2.setFont(ataria_30);
-            g2.setColor(Color.white);
-            g2.drawImage(keyImage, gp.tileSize/2, gp.tileSize/4, gp.tileSize+10, gp.tileSize+10, null);
-            g2.drawString("P1: " + gp.player1.hasKeyp1, 72, 50);
+        g2.drawImage(ossoSagrado, gp.tileSize*5, gp.tileSize*5, x, y, null);
 
-            g2.drawImage(keyImage, 600, 8, gp.tileSize+10, gp.tileSize+10, null);
-            g2.drawString("P2: " + gp.player2.hasKeyp2, 650, 50);
+        g2.setFont(g2.getFont().deriveFont(40F));
+        g2.drawString("Parabéns!", 200, 460);
 
-            //TEMPO DE JOGO
-            playTime += (double)1/60;
-            g2.drawString("Tempo:"+dFormat.format(playTime), gp.tileSize*5, gp.tileSize);
+        g2.setFont(g2.getFont().deriveFont(30F));
+        g2.drawString("Você achou o Osso Sagrado!", 160, 500);
 
-            //MESSAGE
-            if(messageOn == true){
-                g2.setFont(g2.getFont().deriveFont(15F));
-                g2.drawString(message, 260, 500);
+        g2.setFont(g2.getFont().deriveFont(20F));
+        g2.drawString("Seu tempo de jogo é: " + dFormat.format(playTime), 180, 540);
 
-                messageCounter++;
+    }
 
-                if(messageCounter > 120){//120 quadros, são 60quadros por seg(60fps), logo 2seg pro texto
-                    messageCounter = 0;
-                    messageOn = false;
-                }
+    // PAUSE STATE
+    else if(gp.gameState == gp.pauseState){
+
+        drawPauseScreen();
+
+    }
+
+    // PLAY STATE
+    else if(gp.gameState == gp.playState){
+
+        // CHAVES
+        g2.drawImage(keyImage, gp.tileSize/2, gp.tileSize/4,
+                gp.tileSize+10, gp.tileSize+10, null);
+
+        g2.drawString("P1: " + gp.player1.hasKeyp1, 72, 50);
+
+        g2.drawImage(keyImage, 600, 8,
+                gp.tileSize+10, gp.tileSize+10, null);
+
+        g2.drawString("P2: " + gp.player2.hasKeyp2, 650, 50);
+
+        // TEMPO DE JOGO
+        playTime += (double)1/60;
+
+        g2.drawString("Tempo: " + dFormat.format(playTime),
+                gp.tileSize*5, gp.tileSize);
+
+        // MESSAGE
+        if(messageOn == true){
+
+            g2.setFont(g2.getFont().deriveFont(15F));
+            g2.drawString(message, 260, 500);
+
+            messageCounter++;
+
+            if(messageCounter > 120){
+                messageCounter = 0;
+                messageOn = false;
             }
         }
+    }
+}
+
+
+    public void drawPauseScreen(){
+        g2.setFont(g2.getFont().deriveFont(Font.PLAIN, 80F));
+        String text = "PAUSED";
+        int x = getXforCenteredText(text);
+
+        int y = gp.screenHeight/2;
+
+        g2.drawString(text, x, y);
+    }
+
+    public int getXforCenteredText(String text){
+        int length = (int)g2.getFontMetrics().getStringBounds(text, g2).getWidth();
+        int x = gp.screenWidth/2 - length/2;
+        return x;
     }
 }
