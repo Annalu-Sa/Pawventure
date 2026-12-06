@@ -91,12 +91,12 @@ public class GamePanel extends JPanel implements Runnable{
         this.addKeyListener(keyP2);
         this.setFocusable(true);//com isso, GamePanel "foca" em receber tecla (key input)
 
-        // --- CARREGANDO O GIF DE FUNDO DO MENU ---
+        // --- CARREGANDO O IMAGEM DE FUNDO DO MENU ---
         try {
-            titleBackground = ImageIO.read(getClass().getResourceAsStream("/menu/pawventureMENU.gif"));
+            titleBackground = ImageIO.read(getClass().getResourceAsStream("/menu/pawventure.jpg"));
         } catch (IOException e) {
             e.printStackTrace();
-            System.out.println("Erro: não foi possível carregar o GIF do menu. Verifique o caminho /menu/pawventureMENU.gif");
+            System.out.println("Erro: não foi possível carregar a IMAGEM do menu. Verifique o caminho /menu/pawventure.jpg");
         }
     }
     
@@ -312,7 +312,7 @@ public class GamePanel extends JPanel implements Runnable{
 
         // --- TELA DE MENU (TÍTULO) ---
         if (gameState == titleState) {
-            // Desenha o GIF de fundo
+            // Desenha a imagem de fundo
             if (titleBackground != null) {
                 g2.drawImage(titleBackground, 0, 0, screenWidth, screenHeight, null);
             } else {
@@ -321,39 +321,55 @@ public class GamePanel extends JPanel implements Runnable{
             }
 
             // CONFIGURAÇÃO DA FONTE
-            g2.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 30));
-            g2.setColor(Color.BLUE);
+            g2.setFont(new java.awt.Font("Courier New", java.awt.Font.BOLD, 30));
 
             // --- MENU DO PLAYER 1 (Esquerda) ---
-            g2.drawString("P1 - Guerreiro", 100, 300);
-            g2.drawString("P1 - Ladino", 100, 350);
-            g2.drawString("P1 - Mago", 100, 400);
+            // 1. Desenha a sombra preta
+            g2.setColor(Color.BLACK);
+            g2.drawString("P1 - Guerreiro", 103, 383);
+            g2.drawString("P1 - Ladino", 103, 443);
+            g2.drawString("P1 - Mago", 103, 503);
+
+            // 2. Desenha o texto branco por cima
+            g2.setColor(Color.WHITE);
+            g2.drawString("P1 - Guerreiro", 100, 380);
+            g2.drawString("P1 - Ladino", 100, 440);
+            g2.drawString("P1 - Mago", 100, 500);
 
             // --- MENU DO PLAYER 2 (Direita) ---
-            g2.drawString("P2 - Guerreiro", 500, 300);
-            g2.drawString("P2 - Ladino", 500, 350);
-            g2.drawString("P2 - Mago", 500, 400);
+            // 1. Sombra preta
+            g2.setColor(Color.BLACK);
+            g2.drawString("P2 - Guerreiro", 503, 383);
+            g2.drawString("P2 - Ladino", 503, 443);
+            g2.drawString("P2 - Mago", 503, 503);
+
+            // 2. Texto branco
+            g2.setColor(Color.WHITE);
+            g2.drawString("P2 - Guerreiro", 500, 380);
+            g2.drawString("P2 - Ladino", 500, 440);
+            g2.drawString("P2 - Mago", 500, 500);
+
 
             // --- SETINHAS DE SELEÇÃO ---
+            g2.setFont(new java.awt.Font("Courier New", java.awt.Font.BOLD, 35)); // Deixa a seta um pouco maior
+
             // Seta do P1
             if (turnToSelect == 1) {
-                g2.setColor(Color.YELLOW);
-                int cursorY1 = 300 + (menuSelectionP1 * 50);
-                g2.drawString(">", 70, cursorY1);
+                g2.setColor(Color.BLUE); // Coloquei azul para combinar com a sua print, mas pode ser amarelo/vermelho
+                int cursorY1 = 380 + (menuSelectionP1 * 60); // Começa no 380 e pula de 60 em 60
+                g2.drawString(">", 60, cursorY1);
             } else {
-                // Se já escolheu, mostra um traço verde
                 g2.setColor(Color.GREEN);
-                int cursorY1 = 300 + (menuSelectionP1 * 50);
-                g2.drawString("-", 70, cursorY1);
+                int cursorY1 = 380 + (menuSelectionP1 * 60);
+                g2.drawString("-", 60, cursorY1);
             }
 
             // Seta do P2
             if (turnToSelect == 2) {
-                g2.setColor(Color.YELLOW);
-                int cursorY2 = 300 + (menuSelectionP2 * 50);
-                g2.drawString(">", 470, cursorY2);
+                g2.setColor(Color.BLUE);
+                int cursorY2 = 380 + (menuSelectionP2 * 60);
+                g2.drawString(">", 450, cursorY2); // Puxei um pouquinho para a esquerda pra não colar na borda
             }
-
         }
         // --- TELA DO JOGO (PLAYSTATE) ---
         else {
