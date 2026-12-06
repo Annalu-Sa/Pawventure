@@ -7,10 +7,13 @@ import tile.TileManager;
 import object.SuperObject;
 
 import javax.swing.JPanel;
+import javax.imageio.ImageIO; // IMPORTANTE PARA O GIF
 import java.awt.Dimension;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.io.IOException; // IMPORTANTE PARA O TRY-CATCH
 
 public class GamePanel extends JPanel implements Runnable{
     //SCREEN SETTINGS(16x16 pixels):
@@ -59,26 +62,50 @@ public class GamePanel extends JPanel implements Runnable{
     public Entity npc[] = new Entity[10];
     //GAME STATE
     public int gameState;
+    public final int titleState = 0;
     public final int playState = 1;
     public final int pauseState = 2;
     public final int dialogueState = 3;
+
+    // BACKGROUND E MENU
+    public BufferedImage titleBackground;
+    public int menuSelection = 0; // 0 = Guerreiro, 1 = Ladino, 2 = Mago
+    public String selectedCharacter = "Guerreiro";
+
+    // Variáveis do Menu
+    public int turnToSelect = 1; // 1 = Vez do Player 1, 2 = Vez do Player 2
+
+    public int menuSelectionP1 = 0; // 0 = Guerreiro, 1 = Ladino, 2 = Mago
+    public int menuSelectionP2 = 0;
+
+    public String selectedCharacterP1 = "Guerreiro";
+    public String selectedCharacterP2 = "Ladino";
+
 
     //CONSTRUTOR DO GamePanel
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));//define o tamanho dessa classe JPanel
         this.setBackground(Color.black);//cor de fundo da tela default
         this.setDoubleBuffered(true);//se true, todo o desenho deste componente vai ficar offscreen painting buffer meaning
-        //offscreen painting buffer meaning: onde uma imagem é desenhada nos bastidores antes de ser exibida na tela principal
         this.addKeyListener(keyP1);
         this.addKeyListener(keyP2);
         this.setFocusable(true);//com isso, GamePanel "foca" em receber tecla (key input)
+
+        // --- CARREGANDO O GIF DE FUNDO DO MENU ---
+        try {
+            titleBackground = ImageIO.read(getClass().getResourceAsStream("/menu/pawventureMENU.gif"));
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.out.println("Erro: não foi possível carregar o GIF do menu. Verifique o caminho /menu/pawventureMENU.gif");
+        }
     }
     
     public void setupGame (){
         aSetter.setObject();
         aSetter.setNPC();
         playMusic(0);
-        gameState = playState;
+        // AGORA O JOGO COMEÇA NA TELA DE TÍTULO, NÃO DIRETO NO JOGO
+        gameState = titleState; //gameState = playState;
     }
     
     //INICIALIZANDO A THREAD
@@ -117,10 +144,105 @@ public class GamePanel extends JPanel implements Runnable{
         }
     }
 
-    //1. metodo UPDATE INFORMATION, como posicao de personagem
+    //1. metodo UPDATE INFORMATION
     public void update(){
-        if(gameState == playState){
+        // --- LOGICA DA TELA DE TÍTULO (MENU) ---
+        if (gameState == titleState) {
+            // --- VEZ DO PLAYER 1 ESCOLHER ---
+            if (turnToSelect == 1) {
+                if (keyP1.upPressed) {
+                    menuSelectionP1--;
+                    if (menuSelectionP1 < 0) menuSelectionP1 = 2;
+                    keyP1.upPressed = false;
+                }
+                if (keyP1.downPressed) {
+                    menuSelectionP1++;
+                    if (menuSelectionP1 > 2) menuSelectionP1 = 0;
+                    keyP1.downPressed = false;
+                }
 
+                // Confirma a escolha do P1 (Tecla "1" ou Enter)
+                if (keyP1.onePressed) {
+                    if (menuSelectionP1 == 0) selectedCharacterP1 = "Guerreiro";
+                    if (menuSelectionP1 == 1) selectedCharacterP1 = "Ladino";
+                    if (menuSelectionP1 == 2) selectedCharacterP1 = "Mago";
+
+                    turnToSelect = 2; // Passa a vez para o P2
+                    keyP1.onePressed = false;
+                }
+            }
+
+            // --- VEZ DO PLAYER 2 ESCOLHER ---
+            else if (turnToSelect == 2) {
+                if (keyP2.upPressed) {
+                    menuSelectionP2--;
+                    if (menuSelectionP2 < 0) menuSelectionP2 = 2;
+                    keyP2.upPressed = false;
+                }
+                if (keyP2.downPressed) {
+                    menuSelectionP2++;
+                    if (menuSelectionP2 > 2) menuSelectionP2 = 0;
+                    keyP2.downPressed = false;
+                }
+
+                // Confirma a escolha do P2 (Tecla Enter)
+                if (keyP2.enterPressed) {
+                    if (menuSelectionP2 == 0) selectedCharacterP2 = "Guerreiro";
+                    if (menuSelectionP2 == 1) selectedCharacterP2 = "Ladino";
+                    if (menuSelectionP2 == 2) selectedCharacterP2 = "Mago";
+
+                    // Aplica os personagens escolhidos
+                    player1.setCharacter(selectedCharacterP1);
+                    player2.setCharacter(selectedCharacterP2);
+
+                    // Reseta posições
+                    player1.setDefaultValues();
+                    player2.setDefaultValues();
+
+                    // Começa o jogo!
+                    gameState = playState;
+
+                    // Limpa teclas
+                    keyP2.enterPressed = false;
+                    turnToSelect = 1; // Reseta para o próximo jogo
+                }
+            }
+//            // Navegação (Cima)
+//            if (keyP1.upPressed) {
+//                menuSelection--;
+//                if (menuSelection < 0) menuSelection = 2; // Volta pro Mago
+//                keyP1.upPressed = false;
+//            }
+//            // Navegação (Baixo)
+//            if (keyP1.downPressed) {
+//                menuSelection++;
+//                if (menuSelection > 2) menuSelection = 0; // Volta pro Guerreiro
+//                keyP1.downPressed = false;
+//            }
+//
+//            // Confirmação (Enter ou a tecla "one" do P1)
+//            if (keyP1.onePressed) {
+//                if (menuSelection == 0) selectedCharacter = "Guerreiro";
+//                if (menuSelection == 1) selectedCharacter = "Ladino";
+//                if (menuSelection == 2) selectedCharacter = "Mago";
+//
+//                // Aplica a escolha nos players
+//                player1.setCharacter(selectedCharacter);
+//                player2.setCharacter(selectedCharacter); // Se quiser um menu separado pro P2, pode mudar depois
+//
+//                // Reseta posições
+//                player1.setDefaultValues();
+//                player2.setDefaultValues();
+//
+//                // Começa o jogo!
+//                gameState = playState;
+//
+//                // Limpa as teclas para não bugar ao entrar no jogo
+//                keyP1.onePressed = false;
+//            }
+        }
+        // --- LOGICA DO JOGO (PLAYSTATE) ---
+        if(gameState == playState){
             // PLAYER 1
             player1.update();
 
@@ -138,7 +260,6 @@ public class GamePanel extends JPanel implements Runnable{
 
             // PLAYER 2
             player2.update();
-
             // TELETRANSPORTE DO PLAYER 2 PARA PERTO DO PLAYER 1
             if (keyP2.teleportPressed) {
                 player2.worldX = player1.worldX + charSize/6;
@@ -178,67 +299,109 @@ public class GamePanel extends JPanel implements Runnable{
         player1.worldY = Math.max(minY, Math.min(player1.worldY, maxY));
     }
 
-    //2. metodo DRAW THE SCREEN WITH THE UPDATED INFORMATION
-    public void paintComponent(Graphics g){//esse metodo "paintComponent" é a forma default de desenhar no JPanel
+    // 2. METODO DRAW THE SCREEN
+    public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        Graphics2D g2 = (Graphics2D)g;//tem mais funcoes que Graphics
+        Graphics2D g2 = (Graphics2D) g;
 
-        // DEBUG
+        // DEBUG (Início)
         long drawStart = 0;
-
-        if(keyP1.checkDrawTime || keyP2.checkDrawTime){
+        if (keyP1.checkDrawTime || keyP2.checkDrawTime) {
             drawStart = System.nanoTime();
         }
-        
 
-        //É necessário desenhar o "chão"(tile) antes do player = é como se fosse um layer
-        //Se for o contrário o tiles vão cobrir o player character
-        tileM.draw(g2);
-
-        //OBJECT
-        for(int i = 0; i < obj.length; i++){
-            if(obj[i] != null){
-                obj[i].draw(g2, this);
+        // --- TELA DE MENU (TÍTULO) ---
+        if (gameState == titleState) {
+            // Desenha o GIF de fundo
+            if (titleBackground != null) {
+                g2.drawImage(titleBackground, 0, 0, screenWidth, screenHeight, null);
+            } else {
+                g2.setColor(Color.black);
+                g2.fillRect(0, 0, screenWidth, screenHeight);
             }
+
+            // CONFIGURAÇÃO DA FONTE
+            g2.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 30));
+            g2.setColor(Color.BLUE);
+
+            // --- MENU DO PLAYER 1 (Esquerda) ---
+            g2.drawString("P1 - Guerreiro", 100, 300);
+            g2.drawString("P1 - Ladino", 100, 350);
+            g2.drawString("P1 - Mago", 100, 400);
+
+            // --- MENU DO PLAYER 2 (Direita) ---
+            g2.drawString("P2 - Guerreiro", 500, 300);
+            g2.drawString("P2 - Ladino", 500, 350);
+            g2.drawString("P2 - Mago", 500, 400);
+
+            // --- SETINHAS DE SELEÇÃO ---
+            // Seta do P1
+            if (turnToSelect == 1) {
+                g2.setColor(Color.YELLOW);
+                int cursorY1 = 300 + (menuSelectionP1 * 50);
+                g2.drawString(">", 70, cursorY1);
+            } else {
+                // Se já escolheu, mostra um traço verde
+                g2.setColor(Color.GREEN);
+                int cursorY1 = 300 + (menuSelectionP1 * 50);
+                g2.drawString("-", 70, cursorY1);
+            }
+
+            // Seta do P2
+            if (turnToSelect == 2) {
+                g2.setColor(Color.YELLOW);
+                int cursorY2 = 300 + (menuSelectionP2 * 50);
+                g2.drawString(">", 470, cursorY2);
+            }
+
+        }
+        // --- TELA DO JOGO (PLAYSTATE) ---
+        else {
+            tileM.draw(g2); // Chão
+
+            // OBJECTS
+            for (int i = 0; i < obj.length; i++) {
+                if (obj[i] != null) {
+                    obj[i].draw(g2, this);
+                }
+            }
+
+            // NPC
+            for (int i = 0; i < npc.length; i++) {
+                if (npc[i] != null) {
+                    npc[i].draw(g2);
+                }
+            }
+
+            // PLAYERS
+            player1.draw(g2);
+            player2.draw(g2);
+
+            // UI
+            ui.draw(g2);
         }
 
-        //NPC
-        for(int i = 0; i < npc.length; i++){
-            if(npc[i] != null){
-                npc[i].draw(g2);
-            }
-        }
-
-        //PLAYERS
-        player1.draw(g2);
-        player2.draw(g2);
-
-        //UI
-        ui.draw(g2);
-
-        // DEBUG
-        if(keyP1.checkDrawTime || keyP2.checkDrawTime){
-
+        // DEBUG (Fim) - Fica FORA do else para funcionar em todas as telas!
+        if (keyP1.checkDrawTime || keyP2.checkDrawTime) {
             long drawEnd = System.nanoTime();
             long passed = drawEnd - drawStart;
 
             g2.setColor(Color.white);
             g2.drawString("Draw Time: " + passed, 10, 400);
-
             System.out.println("Draw Time: " + passed);
         }
-        
+
         g2.dispose();
     }
-    public void playMusic(int i){
+    public void playMusic ( int i){
         music.setFile(i);
         music.play();
         music.loop();
     }
-    public void stopMusic(){
+    public void stopMusic () {
         music.stop();
     }
-    public void playSE(int i){//playSE = play Sound Effect
+    public void playSE ( int i){//playSE = play Sound Effect
         sound.setFile(i);
         sound.play();
     }

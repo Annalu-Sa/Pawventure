@@ -17,14 +17,13 @@ public class Player2 extends Entity{
     public int hasKeyp2 = 0;
     public boolean hasBoneP2 = false;
 
-    //public final int screenX;
-    //public final int screenY;
+    public String currentCharacter = "Ladino"; // Padrão do Player 2
 
     public Player2(GamePanel gp, KeyHandlerP2 keyP2){
         super(gp);
         this.keyP2 = keyP2;
 
-        //Rectangle(x, y, width, height)
+        // --- HITBOX DO PLAYER 2 (Sprite 96x96) ---
         solidArea = new Rectangle();
         solidArea.x =36;
         solidArea.y = 72;
@@ -36,6 +35,12 @@ public class Player2 extends Entity{
         setDefaultValues();
         getPlayerImage();
     }
+
+    public void setCharacter(String type) {
+        this.currentCharacter = type;
+        getPlayerImage();
+    }
+
     public void setDefaultValues(){
         worldX = gp.tileSize * 24;
         worldY = gp.tileSize * 20;
@@ -43,53 +48,66 @@ public class Player2 extends Entity{
         direction = "down";
     }
 
-    public void getPlayerImage(){
-            //aqui player 2 é o ladino-> pensar em como fazer um seletor de personagem
-        up1 = setup("LadinoBack1");
-        up2 = setup("LadinoBack2");
-        up3 = setup("LadinoBack3");
-        up4 = setup("LadinoBack4");
-        up5 = setup("LadinoBack5");
-        up6 = setup("LadinoBack6");
-        up7 = setup("LadinoBack7");
-        up8 = setup("LadinoBack8");
+    public void getPlayerImage() {
+        String folder = "";
+        String prefix = "";
 
-        down1 = setup("LadinoFront1");
-        down2 = setup("LadinoFront2");
-        down3 = setup("LadinoFront3");
-        down4 = setup("LadinoFront4");
-        down5 = setup("LadinoFront5");
-        down6 = setup("LadinoFront6");
-        down7 = setup("LadinoFront7");
-        down8 = setup("LadinoFront8");
+        switch (currentCharacter) {
+            case "Guerreiro":
+                folder = "/guerreiro/";
+                prefix = "Guerreiro";
+                break;
+            case "Ladino":
+                folder = "/ladino/";
+                prefix = "Ladino";
+                break;
+            case "Mago":
+                folder = "/mago/";
+                prefix = "Mago";
+                break;
+        }
+        up1 = setup(folder + prefix + "Back1");
+        up2 = setup(folder + prefix + "Back2");
+        up3 = setup(folder + prefix + "Back3");
+        up4 = setup(folder + prefix + "Back4");
+        up5 = setup(folder + prefix + "Back5");
+        up6 = setup(folder + prefix + "Back6");
+        up7 = setup(folder + prefix + "Back7");
+        up8 = setup(folder + prefix + "Back8");
 
-        right1 = setup("LadinoRight1");
-        right2 = setup("LadinoRight2");
-        right3 = setup("LadinoRight3");
-        right4 = setup("LadinoRight4");
+        down1 = setup(folder + prefix + "Front1");
+        down2 = setup(folder + prefix + "Front2");
+        down3 = setup(folder + prefix + "Front3");
+        down4 = setup(folder + prefix + "Front4");
+        down5 = setup(folder + prefix + "Front5");
+        down6 = setup(folder + prefix + "Front6");
+        down7 = setup(folder + prefix + "Front7");
+        down8 = setup(folder + prefix + "Front8");
 
-        left1 = setup("LadinoLeft1");
-        left2 = setup("LadinoLeft2");
-        left3 = setup("LadinoLeft3");
-        left4 = setup("LadinoLeft4");
-        
+        right1 = setup(folder + prefix + "Right1");
+        right2 = setup(folder + prefix + "Right2");
+        right3 = setup(folder + prefix + "Right3");
+        right4 = setup(folder + prefix + "Right4");
+
+        left1 = setup(folder + prefix + "Left1");
+        left2 = setup(folder + prefix + "Left2");
+        left3 = setup(folder + prefix + "Left3");
+        left4 = setup(folder + prefix + "Left4");
     }
 
-    public BufferedImage setup(String imageName){
+
+    public BufferedImage setup(String fullPath){
         UtilityTool uTool = new UtilityTool();
         BufferedImage image = null;
 
-        try{
-
-            image = ImageIO.read(getClass().getResourceAsStream("/Ladino/" + imageName + ".png"));
-            image = uTool.scaleImage(image, gp.charSize, gp.charSize);
-
-
-        }catch(IOException e){
-            e.printStackTrace();
-        }
-
-        return image;
+            try {
+                image = ImageIO.read(getClass().getResourceAsStream(fullPath + ".png"));
+                image = uTool.scaleImage(image, gp.charSize, gp.charSize);
+            } catch (IOException e) {
+                e.printStackTrace();
+                System.out.println("Erro ao carregar imagem: " + fullPath);
+            }
+            return image;
     }
 
     public void update(){
@@ -188,10 +206,14 @@ public class Player2 extends Entity{
         }
 
     }
-    
+    //INTERAÇÃO P2 COM NPC
     public void interactNPC(int i) {
         if(i != 999) {
-            System.out.println("Player 2 interagiu com NPC");
+            if(gp.keyP2.enterPressed == true){
+                gp.gameState = gp.dialogueState;
+                gp.npc[i].speak();
+            }
+            gp.keyP2.enterPressed = false;
         }
     }
 
@@ -322,7 +344,7 @@ public class Player2 extends Entity{
                     break;
 
             }
-            
+
         }
     }
 }

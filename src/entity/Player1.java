@@ -17,11 +17,14 @@ public class Player1 extends Entity{
     public int hasKeyp1 = 0;
     public boolean hasBoneP1 = false;
 
+    // Variável que guarda qual personagem está ativo
+    public String currentCharacter = "Guerreiro";
+
     public Player1(GamePanel gp, KeyHandlerP1 keyP1){
         super(gp);  //chamando o construtor da superclasse Entity
         this.keyP1 = keyP1;
 
-        //Rectangle(x, y, width, height)
+        // --- HITBOX DO PLAYER 1 (Sprite 96x96) ---
         solidArea = new Rectangle();
         solidArea.x =36;
         solidArea.y = 72;
@@ -33,6 +36,13 @@ public class Player1 extends Entity{
         setDefaultValues();
         getPlayerImage();
     }
+
+    // Método chamado pelo GamePanel quando o jogador confirma no menu
+    public void setCharacter(String type) {
+        this.currentCharacter = type;
+        getPlayerImage(); // Recarrega as imagens do personagem escolhido
+    }
+
     public void setDefaultValues(){//set p1 default position
         worldX = gp.tileSize * 22;
         worldY = gp.tileSize * 20;
@@ -41,52 +51,69 @@ public class Player1 extends Entity{
     }
 
     public void getPlayerImage(){
-        //aqui player 1 é o guerreiro-> pensar em como fazer um seletor de personagem
-        
-        up1 = setup("GuerreiroBack1");
-        up2 = setup("GuerreiroBack2");
-        up3 = setup("GuerreiroBack3");
-        up4 = setup("GuerreiroBack4");
-        up5 = setup("GuerreiroBack5");
-        up6 = setup("GuerreiroBack6");
-        up7 = setup("GuerreiroBack7");
-        up8 = setup("GuerreiroBack8");
+        // Define a pasta baseada na escolha do jogador
+        String folder = "";
+        String prefix = "";
 
-        down1 = setup("GuerreiroFront1");
-        down2 = setup("GuerreiroFront2");
-        down3 = setup("GuerreiroFront3");
-        down4 = setup("GuerreiroFront4");
-        down5 = setup("GuerreiroFront5");
-        down6 = setup("GuerreiroFront6");
-        down7 = setup("GuerreiroFront7");
-        down8 = setup("GuerreiroFront8");
+        switch (currentCharacter) {
+            case "Guerreiro":
+                folder = "/guerreiro/";
+                prefix = "Guerreiro";
+                break;
+            case "Ladino":
+                folder = "/ladino/";
+                prefix = "Ladino";
+                break;
+            case "Mago":
+                folder = "/mago/"; // Crie essa pasta com as imagens do mago
+                prefix = "Mago";
+                break;
+        }
+        // Carrega as imagens concatenando a pasta + o nome do arquivo
+        up1 = setup(folder + prefix + "Back1");
+        up2 = setup(folder + prefix + "Back2");
+        up3 = setup(folder + prefix + "Back3");
+        up4 = setup(folder + prefix + "Back4");
+        up5 = setup(folder + prefix + "Back5");
+        up6 = setup(folder + prefix + "Back6");
+        up7 = setup(folder + prefix + "Back7");
+        up8 = setup(folder + prefix + "Back8");
 
-        right1 = setup("GuerreiroRight1");
-        right2 = setup("GuerreiroRight2");
-        right3 = setup("GuerreiroRight3");
-        right4 = setup("GuerreiroRight4");
+        down1 = setup(folder + prefix + "Front1");
+        down2 = setup(folder + prefix + "Front2");
+        down3 = setup(folder + prefix + "Front3");
+        down4 = setup(folder + prefix + "Front4");
+        down5 = setup(folder + prefix + "Front5");
+        down6 = setup(folder + prefix + "Front6");
+        down7 = setup(folder + prefix + "Front7");
+        down8 = setup(folder + prefix + "Front8");
 
-        left1 = setup("GuerreiroLeft1");
-        left2 = setup("GuerreiroLeft2");
-        left3 = setup("GuerreiroLeft3");
-        left4 = setup("GuerreiroLeft4");
+        right1 = setup(folder + prefix + "Right1");
+        right2 = setup(folder + prefix + "Right2");
+        right3 = setup(folder + prefix + "Right3");
+        right4 = setup(folder + prefix + "Right4");
+
+        left1 = setup(folder + prefix + "Left1");
+        left2 = setup(folder + prefix + "Left2");
+        left3 = setup(folder + prefix + "Left3");
+        left4 = setup(folder + prefix + "Left4");
+
+
     }
 
 
-    public BufferedImage setup(String imageName){
+    public BufferedImage setup(String fullPath){
         UtilityTool uTool = new UtilityTool();
         BufferedImage image = null;
 
         try{
-
-            image = ImageIO.read(getClass().getResourceAsStream("/guerreiro/" + imageName + ".png"));
+            image = ImageIO.read(getClass().getResourceAsStream(fullPath + ".png"));
             image = uTool.scaleImage(image, gp.charSize, gp.charSize);
-
 
         }catch(IOException e){
             e.printStackTrace();
+            System.out.println("Erro ao carregar imagem: " + fullPath);
         }
-
         return image;
     }
 
@@ -185,25 +212,20 @@ public class Player1 extends Entity{
                 spriteCounterUPDOWN = 0;
             }
         }
-
-
     }
 
+    //INTERAÇÃO P1 COM NPC
     public void interactNPC(int i) {
         if(i != 999) {
-            if(gp.keyP1.enterPressed == true) {
+            if(gp.keyP1.onePressed == true) {
                 gp.gameState = gp.dialogueState;
                 gp.npc[i].speak();
             } 
         }
-        gp.keyP1.enterPressed = false;
+        gp.keyP1.onePressed = false;
     }
 
     public void draw(Graphics2D g2){
-//        //PLAYER 1(P1)
-//        g2.setColor(Color.green);//define a cor que será usada para desenhar objetos
-//        g2.fillRect(x, y, gp.charSize, gp.charSize);//desenha um retangulo e preenche ele com a cor definida(x,y,largura,altura)
-
         BufferedImage image = null;
 
         //BASEADO NA DIREÇÃO, AS IMAGENS SÃO ESCOLHIDAS

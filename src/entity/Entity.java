@@ -8,6 +8,8 @@ import java.awt.Graphics2D;
 //CLASSE MÃE DE PLAYER, MONSTRO E NPC CLASS
 public class Entity {
 
+    public GamePanel gp;
+
     public int worldX, worldY; //posição do personagem no mapa mundo
     public int speed;
 
@@ -16,8 +18,6 @@ public class Entity {
 
     public int spriteCounterLR = 0;
     public int spriteNumLR = 1;
-
-    public GamePanel gp;
 
     //BufferedImage usamos pra guardar e usar nossas imgs
     public BufferedImage right1, right2, right3, right4,
@@ -28,7 +28,7 @@ public class Entity {
 
     public Rectangle solidArea = new Rectangle(0, 0, 48, 48); //área de colisão do personagem default solid area
 
-    public int solidAreaDefaultX, solidAreaDefaultY;
+    public int solidAreaDefaultX = solidArea.x, solidAreaDefaultY = solidArea.y;
 
     public boolean collisionOn = false;
 
@@ -38,9 +38,7 @@ public class Entity {
     int dialogueIndex = 0;
 
     public Entity(GamePanel gp) {
-
         this.gp = gp;
-
     }
 
     public void speak() {}

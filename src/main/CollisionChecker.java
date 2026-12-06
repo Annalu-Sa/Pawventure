@@ -128,7 +128,7 @@ public class CollisionChecker {
         return index;
     }
 
-    //Player nao pode tocar em npc ou monstro
+    //SISTEMA DE COLISÃO DE NPC ou DE MONSTRO
     public int checkEntity(Entity entity, Entity[] target){
         int index = 999;  //Se a colisão n acontecer retorna 999
 
@@ -192,43 +192,48 @@ public class CollisionChecker {
         entity.solidArea.x = entity.worldX + entity.solidArea.x;
         entity.solidArea.y = entity.worldY + entity.solidArea.y;
 
-        //Get the objects's solid area position
+        //Pega a area de colisão dos players 1 e 2
         gp.player1.solidArea.x = gp.player1.worldX + gp.player1.solidArea.x;
         gp.player1.solidArea.y = gp.player1.worldY + gp.player1.solidArea.y;
+        gp.player2.solidArea.x = gp.player2.worldX + gp.player2.solidArea.x;
+        gp.player2.solidArea.y = gp.player2.worldY + gp.player2.solidArea.y;
 
         switch(entity.direction){
             case "up":
                 entity.solidArea.y -= entity.speed;
-                if(entity.solidArea.intersects(gp.player1.solidArea)){
+                if(entity.solidArea.intersects(gp.player1.solidArea) || entity.solidArea.intersects(gp.player2.solidArea)){
                     entity.collisionOn = true;
                 }
                 break;
 
             case "down":
                 entity.solidArea.y += entity.speed;
-                if(entity.solidArea.intersects(gp.player1.solidArea)){
+                if(entity.solidArea.intersects(gp.player1.solidArea)  || entity.solidArea.intersects(gp.player2.solidArea)){
                     entity.collisionOn = true;
                 }
                 break;
 
             case "left":
                 entity.solidArea.x -= entity.speed;
-                if(entity.solidArea.intersects(gp.player1.solidArea)){
+                if(entity.solidArea.intersects(gp.player1.solidArea) || entity.solidArea.intersects(gp.player2.solidArea)){
                     entity.collisionOn = true;
                 }
                 break;
 
             case "right":
                 entity.solidArea.x += entity.speed;
-                if(entity.solidArea.intersects(gp.player1.solidArea)){
+                if(entity.solidArea.intersects(gp.player1.solidArea) || entity.solidArea.intersects(gp.player2.solidArea)){
                     entity.collisionOn = true;
                 }
                 break;
         }
+        //resetando...
         entity.solidArea.x = entity.solidAreaDefaultX;
         entity.solidArea.y = entity.solidAreaDefaultY;
         gp.player1.solidArea.x = gp.player1.solidAreaDefaultX;
         gp.player1.solidArea.y = gp.player1.solidAreaDefaultY;
+        gp.player2.solidArea.x = gp.player2.solidAreaDefaultX;
+        gp.player2.solidArea.y = gp.player2.solidAreaDefaultY;
 
     }
 
