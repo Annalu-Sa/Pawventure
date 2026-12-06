@@ -43,8 +43,8 @@ public class GamePanel extends JPanel implements Runnable{
 
     //SYSTEM
     TileManager tileM = new TileManager(this);
-    KeyHandlerP1 keyP1 = new KeyHandlerP1(this);
-    KeyHandlerP2 keyP2 = new KeyHandlerP2(this);
+    public KeyHandlerP1 keyP1 = new KeyHandlerP1(this);
+    public KeyHandlerP2 keyP2 = new KeyHandlerP2(this);
     Sound music = new Sound();
     Sound sound = new Sound();
     public CollisionChecker collisionCheck = new CollisionChecker(this);
@@ -61,6 +61,7 @@ public class GamePanel extends JPanel implements Runnable{
     public int gameState;
     public final int playState = 1;
     public final int pauseState = 2;
+    public final int dialogueState = 3;
 
     //CONSTRUTOR DO GamePanel
     public GamePanel() {

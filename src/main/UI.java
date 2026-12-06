@@ -24,6 +24,7 @@ public class UI {
     public String message = "";
     int messageCounter = 0;
     public boolean gameFinished = false;
+    public String currentDialogue = "";
 
     double playTime = 0;
     DecimalFormat dFormat = new DecimalFormat("#0.00");
@@ -44,6 +45,7 @@ public class UI {
         messageOn = true;
     }
     
+
 public void draw(Graphics2D g2){
 
     this.g2 = g2;
@@ -70,14 +72,18 @@ public void draw(Graphics2D g2){
 
         g2.setFont(g2.getFont().deriveFont(20F));
         g2.drawString("Seu tempo de jogo é: " + dFormat.format(playTime), 180, 540);
-
     }
 
     // PAUSE STATE
     else if(gp.gameState == gp.pauseState){
 
         drawPauseScreen();
+    }
 
+    // DIALOGUE STATE
+    else if(gp.gameState == gp.dialogueState){
+
+        drawDialogueScreen();
     }
 
     // PLAY STATE
@@ -116,7 +122,6 @@ public void draw(Graphics2D g2){
     }
 }
 
-
     public void drawPauseScreen(){
         g2.setFont(g2.getFont().deriveFont(Font.PLAIN, 80F));
         String text = "PAUSED";
@@ -127,6 +132,35 @@ public void draw(Graphics2D g2){
         g2.drawString(text, x, y);
     }
 
+    public void drawDialogueScreen(){
+        // WINDOW
+        int x = gp.tileSize*2;
+        int y = gp.tileSize/2;
+        int width = gp.screenWidth - (gp.tileSize*4);
+        int height = gp.tileSize*4;
+        drawSubWindow(x, y, width, height);
+
+        g2.setFont(g2.getFont().deriveFont(Font.PLAIN, 32F));
+        x += gp.tileSize;
+        y += gp.tileSize;
+        for(String line: currentDialogue.split("\n")){
+            g2.drawString(line, x, y);
+            y += 40;
+        }
+    }
+    public void drawSubWindow(int x, int y, int width, int height){
+        
+        Color c = new Color(0, 0, 0, 200); //200 ajusta opacidade da janela de dialogo
+        g2.setColor(c);
+        g2.fillRoundRect(x, y, width, height, 35, 35); //dimensoes do retangulo onde aparece o dialogo ao encostar no npc
+
+        //borda branca do retangulo
+        c = new Color(255, 255, 255);
+        g2.setColor(c); 
+        g2.setStroke(new java.awt.BasicStroke(5));
+        g2.drawRoundRect(x+5, y+5, width-10, height-10, 25, 25);
+
+    }
     public int getXforCenteredText(String text){
         int length = (int)g2.getFontMetrics().getStringBounds(text, g2).getWidth();
         int x = gp.screenWidth/2 - length/2;

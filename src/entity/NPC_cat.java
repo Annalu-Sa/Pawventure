@@ -20,6 +20,7 @@ public class NPC_cat extends Entity {
         speed = 1;
 
         getNPCImage();
+        setDialogues();
     }
 
     public void getNPCImage() {
@@ -66,6 +67,12 @@ public class NPC_cat extends Entity {
         g2.drawImage(image, screenX, screenY, null);
     }
 
+    public void setDialogues() {
+        dialogues[0] = "Miau Miau! \nOlá guerreiro, Theo!";
+        dialogues[1] = "Você precisa de ajuda? \nEu posso te ajudar!";
+        dialogues[2] = "Você precisa de uma chave \npara abrir a porta!";
+        
+    }
    
     @Override
     public void setAction() {
@@ -88,5 +95,27 @@ public class NPC_cat extends Entity {
             actionLockCounter = 0;
         }
     }
+    public void speak() {
 
+        if(dialogues[dialogueIndex] == null){
+            dialogueIndex = 0;
+        }
+        gp.ui.currentDialogue = dialogues[dialogueIndex];
+        dialogueIndex++;
+
+        switch(gp.player1.direction) {
+            case "up":
+                direction = "down";
+                break;
+            case "down":
+                direction = "up";
+                break;
+            case "left":
+                direction = "right";
+                break;
+            case "right":
+                direction = "left";
+                break;
+        }   
+    }
 }
