@@ -10,6 +10,8 @@ import java.awt.Font;
 import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.text.DecimalFormat;
+import javax.imageio.ImageIO; // Import necessário para a imagem
+import java.io.IOException; // Import necessário para o try-catch
 
 //User Interface: lida com a interface de usuário
 public class UI {
@@ -20,6 +22,8 @@ public class UI {
     Font ataria_30;
     BufferedImage keyImage;
     BufferedImage ossoSagrado;
+    BufferedImage imagemFinal; // <-- NOVA IMAGEM DE FUNDO FINAL
+
     public boolean messageOn = false;
     public String message = "";
     int messageCounter = 0;
@@ -38,89 +42,138 @@ public class UI {
 
         OBJ_OssoSagrado osso = new OBJ_OssoSagrado(gp);
         ossoSagrado = osso.image;
+
+        // --- CARREGANDO A IMAGEM DE FINAL DE JOGO ---
+        try {
+            // Certifique-se de que o nome do arquivo bate com o da pasta resources
+            imagemFinal = ImageIO.read(getClass().getResourceAsStream("/menu/final_homenagem.jpg"));
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.out.println("Erro ao carregar a imagem de final de jogo!");
+        }
     }
 
     public void showMessage(String text){
         message = text;
         messageOn = true;
     }
-    
 
-public void draw(Graphics2D g2){
+    public void draw(Graphics2D g2){
 
-    this.g2 = g2;
-
-    g2.setFont(ataria_30);
-    g2.setColor(Color.white);
-
-    // GAME FINISHED
-    if(gameFinished == true){
+        this.g2 = g2;
 
         g2.setFont(ataria_30);
-        g2.setColor(Color.yellow);
+        g2.setColor(Color.white);
 
-        int x = gp.screenWidth/2;
-        int y = gp.screenHeight/2;
+        // GAME FINISHED
+        if(gameFinished == true){
 
-        g2.drawImage(ossoSagrado, gp.tileSize*5, gp.tileSize*5, x, y, null);
+            // Desenha a imagem de fundo ocupando a tela toda
+            if (imagemFinal != null) {
+                g2.drawImage(imagemFinal, 0, 0, gp.screenWidth, gp.screenHeight, null);
+            } else {
+                // Se der erro na imagem, fundo preto para não quebrar o jogo
+                g2.setColor(Color.black);
+                g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
+            }
 
-        g2.setFont(g2.getFont().deriveFont(40F));
-        g2.drawString("Parabéns!", 200, 460);
+            // CONFIGURAÇÃO DOS TEXTOS NA PARTE SUPERIOR
+            // Para dar leitura sobre a foto clara, texto marrom escuro com sombra
+            int x = gp.screenWidth/2;
+            // --- TEXTOS DO FINAL ---
+            int y = 120;
 
-        g2.setFont(g2.getFont().deriveFont(30F));
-        g2.drawString("Você achou o Osso Sagrado!", 160, 500);
+            // 1. TÍTULO: "Parabéns!"
+            g2.setFont(g2.getFont().deriveFont(Font.BOLD, 50F));
+            String titulo = "Parabéns!";
 
-        g2.setFont(g2.getFont().deriveFont(20F));
-        g2.drawString("Seu tempo de jogo é: " + dFormat.format(playTime), 180, 540);
-    }
+            // Sombra
+            g2.setColor(Color.WHITE);
+            g2.drawString(titulo, getXforCenteredText(titulo) + 2, y + 2);
+            // Texto Principal
+            g2.setColor(new Color(80, 40, 20)); // Marrom escuro
+            g2.drawString(titulo, getXforCenteredText(titulo), y);
 
-    // PAUSE STATE
-    else if(gp.gameState == gp.pauseState){
+            // 2. SUBTÍTULO: "Você achou o Osso Sagrado!"
+            g2.setFont(g2.getFont().deriveFont(Font.BOLD, 30F));
+            String sub1 = "Você achou o Osso Sagrado!";
 
-        drawPauseScreen();
-    }
+            // Sombra
+            g2.setColor(Color.WHITE);
+            g2.drawString(sub1, getXforCenteredText(sub1) + 2, y + 52);
+            // Texto Principal
+            g2.setColor(new Color(80, 40, 20));
+            g2.drawString(sub1, getXforCenteredText(sub1), y + 50);
 
-    // DIALOGUE STATE
-    else if(gp.gameState == gp.dialogueState){
+            // 3. AGRADECIMENTO: "Obrigada por jogar!"
+            g2.setFont(g2.getFont().deriveFont(Font.BOLD, 30F));
+            String sub2 = "Obrigada por jogar!";
 
-        drawDialogueScreen();
-    }
+            // Sombra
+            g2.setColor(Color.WHITE);
+            g2.drawString(sub2, getXforCenteredText(sub2) + 2, y + 92);
+            // Texto Principal
+            g2.setColor(new Color(80, 40, 20));
+            g2.drawString(sub2, getXforCenteredText(sub2), y + 90);
 
-    // PLAY STATE
-    else if(gp.gameState == gp.playState){
+            // 4. TEMPO DE JOGO
+            g2.setFont(g2.getFont().deriveFont(Font.BOLD, 25F));
+            String text3 = "Seu tempo de jogo é: " + dFormat.format(playTime);
 
-        // CHAVES
-        g2.drawImage(keyImage, gp.tileSize/2, gp.tileSize/4,
-                gp.tileSize+10, gp.tileSize+10, null);
+            // Sombra
+            g2.setColor(Color.WHITE);
+            g2.drawString(text3, getXforCenteredText(text3) + 2, y + 132);
+            // Texto Principal
+            g2.setColor(new Color(80, 40, 20));
+            g2.drawString(text3, getXforCenteredText(text3), y + 130);
 
-        g2.drawString("P1: " + gp.player1.hasKeyp1, 72, 50);
+        }
 
-        g2.drawImage(keyImage, 600, 8,
-                gp.tileSize+10, gp.tileSize+10, null);
+        // PAUSE STATE
+        else if(gp.gameState == gp.pauseState){
+            drawPauseScreen();
+        }
 
-        g2.drawString("P2: " + gp.player2.hasKeyp2, 650, 50);
+        // DIALOGUE STATE
+        else if(gp.gameState == gp.dialogueState){
+            drawDialogueScreen();
+        }
 
-        // TEMPO DE JOGO
-        playTime += (double)1/60;
+        // PLAY STATE
+        else if(gp.gameState == gp.playState){
 
-        g2.drawString("Tempo: " + dFormat.format(playTime),
-                gp.tileSize*5, gp.tileSize);
+            // CHAVES
+            g2.drawImage(keyImage, gp.tileSize/2, gp.tileSize/4,
+                    gp.tileSize+10, gp.tileSize+10, null);
 
-        // MESSAGE
-        if(messageOn == true){
+            g2.drawString("P1: " + gp.player1.hasKeyp1, 72, 50);
 
-            g2.setFont(g2.getFont().deriveFont(15F));
-            g2.drawString(message, 260, 500);
+            g2.drawImage(keyImage, 600, 8,
+                    gp.tileSize+10, gp.tileSize+10, null);
 
-            messageCounter++;
+            g2.drawString("P2: " + gp.player2.hasKeyp2, 650, 50);
 
-            if(messageCounter > 120){
-                messageCounter = 0;
-                messageOn = false;
+            // TEMPO DE JOGO
+            playTime += (double)1/60;
+
+            g2.drawString("Tempo: " + dFormat.format(playTime),
+                    gp.tileSize*5, gp.tileSize);
+
+            // MESSAGE
+            if(messageOn == true){
+
+                g2.setFont(g2.getFont().deriveFont(15F));
+                g2.drawString(message, 260, 500);
+
+                messageCounter++;
+
+                if(messageCounter > 120){
+                    messageCounter = 0;
+                    messageOn = false;
+                }
             }
         }
     }
-}
 
     public void drawPauseScreen(){
         g2.setFont(g2.getFont().deriveFont(Font.PLAIN, 80F));
@@ -149,14 +202,14 @@ public void draw(Graphics2D g2){
         }
     }
     public void drawSubWindow(int x, int y, int width, int height){
-        
+
         Color c = new Color(0, 0, 0, 200); //200 ajusta opacidade da janela de dialogo
         g2.setColor(c);
         g2.fillRoundRect(x, y, width, height, 35, 35); //dimensoes do retangulo onde aparece o dialogo ao encostar no npc
 
         //borda branca do retangulo
         c = new Color(255, 255, 255);
-        g2.setColor(c); 
+        g2.setColor(c);
         g2.setStroke(new java.awt.BasicStroke(5));
         g2.drawRoundRect(x+5, y+5, width-10, height-10, 25, 25);
 

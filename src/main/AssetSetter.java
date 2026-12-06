@@ -40,8 +40,8 @@ public class AssetSetter {
 
         //Terceira porta
         gp.obj[5] = new OBJ_Door(gp);
-        gp.obj[5].worldX = 9 * gp.tileSize;//coluna
-        gp.obj[5].worldY = 11 * gp.tileSize;//fileira
+        gp.obj[5].worldX = 10 * gp.tileSize;//coluna
+        gp.obj[5].worldY = 13 * gp.tileSize;//fileira
 
         gp.obj[6] = new OBJ_Chest(gp);
         gp.obj[6].worldX = 10 * gp.tileSize;//coluna
