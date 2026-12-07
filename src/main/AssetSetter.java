@@ -58,16 +58,16 @@ public class AssetSetter {
         gp.npc[0].worldY = gp.tileSize * 20;
     }
     public void setMonster() {
-        gp.monster[0] = new Monster(gp);
-        gp.monster[0].worldX = gp.tileSize * 23;//coluna
-        gp.monster[0].worldY = gp.tileSize * 21;//fileira
-
         gp.monster[1] = new Monster(gp);
-        gp.monster[1].worldX = gp.tileSize * 25;
-        gp.monster[1].worldY = gp.tileSize * 23;
+        gp.monster[1].worldX = gp.tileSize * 24;//coluna
+        gp.monster[1].worldY = gp.tileSize * 21;//fileira
 
         gp.monster[2] = new Monster(gp);
-        gp.monster[2].worldX = gp.tileSize * 12;
-        gp.monster[2].worldY = gp.tileSize * 20;
+        gp.monster[2].worldX = gp.tileSize * 25;
+        gp.monster[2].worldY = gp.tileSize * 23;
+
+        gp.monster[3] = new Monster(gp);
+        gp.monster[3].worldX = gp.tileSize * 12;
+        gp.monster[3].worldY = gp.tileSize * 20;
     }
 }

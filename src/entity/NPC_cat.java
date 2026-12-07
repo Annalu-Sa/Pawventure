@@ -116,7 +116,7 @@ public class NPC_cat extends Entity {
 
         collisionOn = false;
         gp.collisionCheck.checkTile(this);
-        gp.collisionCheck.checkPlayer(this);
+        //gp.collisionCheck.checkPlayerNPC(this);
 
         if (!collisionOn) {
             switch (direction) {

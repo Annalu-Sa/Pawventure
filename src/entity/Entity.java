@@ -33,6 +33,12 @@ public class Entity {
 
     public boolean collisionOn = false;
 
+    public Rectangle attackArea = new Rectangle(0, 0, 0, 0);
+    public boolean attacking = false;
+    public boolean alive = true;
+    public boolean dying = false;
+    public int dyingCounter = 0;
+
     public boolean invincible = false;
     public int invincibleCounter = 0;
 

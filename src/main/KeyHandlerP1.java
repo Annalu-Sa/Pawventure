@@ -6,7 +6,7 @@ import java.awt.event.KeyListener;
 public class KeyHandlerP1 implements KeyListener {
 
     GamePanel gp;
-    public boolean upPressed, downPressed, leftPressed, rightPressed, onePressed;
+    public boolean upPressed, downPressed, leftPressed, rightPressed, onePressed, attackPressed;
 
     //DEBUG
     boolean checkDrawTime = false;
@@ -14,6 +14,7 @@ public class KeyHandlerP1 implements KeyListener {
     public KeyHandlerP1(GamePanel gp) {
         this.gp = gp;
     }
+
 
     @Override
     public void keyTyped(KeyEvent e) {}
@@ -43,6 +44,12 @@ public class KeyHandlerP1 implements KeyListener {
             if (code == KeyEvent.VK_T) {
                 checkDrawTime = !checkDrawTime;
             }
+            //ATAQUE/LUTA
+            if (code == KeyEvent.VK_R) {
+                if (!attackPressed) { // Só ataca se já não estiver atacando
+                    attackPressed = true;
+                }
+            }
         }
         // PAUSE STATE
         else if (gp.gameState == gp.pauseState) {
@@ -71,6 +78,11 @@ public class KeyHandlerP1 implements KeyListener {
             if (code == KeyEvent.VK_S) downPressed = false;
             if (code == KeyEvent.VK_A) leftPressed = false;
             if (code == KeyEvent.VK_D) rightPressed = false;
+        }
+
+        //ATAQUE/LUTA
+        if (code == KeyEvent.VK_R) {
+            attackPressed = false;
         }
     }
 }

@@ -138,109 +138,210 @@ public class Player1 extends Entity{
     }
 
     public void update(){
-        //PLAYER 1 MOVIMENTACAO:
-        if(keyP1.upPressed == true || keyP1.downPressed == true ||
-                keyP1.leftPressed == true|| keyP1.rightPressed == true){
-            if(keyP1.upPressed == true){
-                direction = "up";
-            }
-            else if(keyP1.downPressed == true){
-                direction = "down";
-            }
-            else if(keyP1.leftPressed == true){
-                direction = "left";
-            }
-            else if(keyP1.rightPressed == true){
-                direction = "right";
-            }
+            // --- SISTEMA DE ATAQUE ---
+            // O ataque tem prioridade e NÃO deixa o personagem andar
+            if (keyP1.attackPressed) {
+                attacking = true;
 
-            //CHECK TILE COLLISION
-            collisionOn = false;
-            gp.collisionCheck.checkTile(this);
+                // Define a hitbox do ataque baseada na direção
+                switch (direction) {
+                    case "up": attackArea = new Rectangle(worldX, worldY - 96, 96, 96); break;
+                    case "down": attackArea = new Rectangle(worldX, worldY + 96, 96, 96); break;
+                    case "left": attackArea = new Rectangle(worldX - 96, worldY, 96, 96); break;
+                    case "right": attackArea = new Rectangle(worldX + 96, worldY, 96, 96); break;
+                }
 
-            //CHECK OBJECT COLLISION
-            int objIndex = gp.collisionCheck.checkObject(this);
+                // Checa se o ataque acertou algum monstro
+                gp.collisionCheck.checkPlayerMonster(this, gp.monster);
 
-            pickUpObjectP1(objIndex);
+                // TRAVA DE ATAQUE: Impede que ele bata infinitas vezes por segundo
+                keyP1.attackPressed = false;
 
-            //CHECK NPC COLLISION
-            int npcIndex = gp.collisionCheck.checkEntity(this, gp.npc);
-            interactNPC(npcIndex);
+            } else {
+                // Se não estiver atacando, ele pode andar normalmente
+                attacking = false;
 
-            //SE COLLISION = FALSE, PLAYER PODE MOVER
-            if(collisionOn == false){
-                switch(direction){
-                    case "up":
-                        worldY -= speed;
-                        break;
-                    case "down":
-                        worldY += speed;
-                        break;
-                    case "left":
-                        worldX -= speed;
-                        break;
-                    case "right":
-                        worldX += speed;
-                        break;
+                // Movimento e colisões
+                if(keyP1.upPressed == true || keyP1.downPressed == true ||
+                        keyP1.leftPressed == true || keyP1.rightPressed == true){
+
+                    if(keyP1.upPressed == true) direction = "up";
+                    else if(keyP1.downPressed == true) direction = "down";
+                    else if(keyP1.leftPressed == true) direction = "left";
+                    else if(keyP1.rightPressed == true) direction = "right";
+
+                    //CHECK TILE COLLISION
+                    collisionOn = false;
+                    gp.collisionCheck.checkTile(this);
+                    int objIndex = gp.collisionCheck.checkObject(this);
+                    pickUpObjectP1(objIndex);
+                    int npcIndex = gp.collisionCheck.checkEntity(this, gp.npc);
+                    interactNPC(npcIndex);
+
+                    //SE COLLISION = FALSE, PLAYER PODE MOVER
+                    if(collisionOn == false){
+                        switch(direction){
+                            case "up": worldY -= speed; break;
+                            case "down": worldY += speed; break;
+                            case "left": worldX -= speed; break;
+                            case "right": worldX += speed; break;
+                        }
+                    }
+
+                    //sprites left e right
+                    spriteCounterLR++;
+                    if(spriteCounterLR > 12){
+                        if(spriteNumLR == 1) spriteNumLR = 2;
+                        else if(spriteNumLR == 2) spriteNumLR = 3;
+                        else if(spriteNumLR == 3) spriteNumLR = 4;
+                        else if(spriteNumLR == 4) spriteNumLR = 1;
+                        spriteCounterLR = 0;
+                    }
+                    //sprites up e down
+                    spriteCounterUPDOWN++;
+                    if(spriteCounterUPDOWN > 9){
+                        if(spriteNumUPDOWN == 1) spriteNumUPDOWN = 2;
+                        else if(spriteNumUPDOWN == 2) spriteNumUPDOWN = 3;
+                        else if(spriteNumUPDOWN == 3) spriteNumUPDOWN = 4;
+                        else if(spriteNumUPDOWN == 4) spriteNumUPDOWN = 5;
+                        else if(spriteNumUPDOWN == 5) spriteNumUPDOWN = 6;
+                        else if(spriteNumUPDOWN == 6) spriteNumUPDOWN = 7;
+                        else if(spriteNumUPDOWN == 7) spriteNumUPDOWN = 8;
+                        else if(spriteNumUPDOWN == 8) spriteNumUPDOWN = 1;
+                        spriteCounterUPDOWN = 0;
+                    }
                 }
             }
+
             // SISTEMA DE INVENCIBILIDADE
             if (invincible) {
                 invincibleCounter++;
-                if (invincibleCounter > 60) { // 60 frames = 1 segundo de invencibilidade
+                if (invincibleCounter > 60) {
                     invincible = false;
                     invincibleCounter = 0;
                 }
             }
-
-            //sprites left e right
-            spriteCounterLR++;
-            if(spriteCounterLR > 12){
-                if(spriteNumLR == 1){
-                    spriteNumLR = 2;
-                }
-                else if(spriteNumLR == 2){
-                    spriteNumLR = 3;
-                }
-                else if(spriteNumLR == 3){
-                    spriteNumLR = 4;
-                }
-                else if(spriteNumLR == 4){
-                    spriteNumLR = 1;
-                }
-                spriteCounterLR = 0;
-            }
-            //sprites up e down
-            spriteCounterUPDOWN++;
-            if(spriteCounterUPDOWN > 9){
-                if(spriteNumUPDOWN == 1){
-                    spriteNumUPDOWN = 2;
-                }
-                else if(spriteNumUPDOWN == 2){
-                    spriteNumUPDOWN = 3;
-                }
-                else if(spriteNumUPDOWN == 3){
-                    spriteNumUPDOWN = 4;
-                }
-                else if(spriteNumUPDOWN == 4){
-                    spriteNumUPDOWN = 5;
-                }
-                else if(spriteNumUPDOWN == 5){
-                    spriteNumUPDOWN = 6;
-                }
-                else if(spriteNumUPDOWN == 6){
-                    spriteNumUPDOWN = 7;
-                }
-                else if(spriteNumUPDOWN == 7){
-                    spriteNumUPDOWN = 8;
-                }
-                else if(spriteNumUPDOWN == 8){
-                    spriteNumUPDOWN = 1;
-                }
-                spriteCounterUPDOWN = 0;
-            }
         }
-    }
+//        //PLAYER 1 MOVIMENTACAO:
+//        if(keyP1.upPressed == true || keyP1.downPressed == true ||
+//                keyP1.leftPressed == true|| keyP1.rightPressed == true || keyP1.attackPressed == true){
+//            if(keyP1.upPressed == true){
+//                direction = "up";
+//            }
+//            else if(keyP1.downPressed == true){
+//                direction = "down";
+//            }
+//            else if(keyP1.leftPressed == true){
+//                direction = "left";
+//            }
+//            else if(keyP1.rightPressed == true){
+//                direction = "right";
+//            }
+//
+//            // --- SISTEMA DE ATAQUE ---
+//            if (keyP1.attackPressed) {
+//                attacking = true;
+//                // Define a hitbox do ataque baseada na direção
+//                switch (direction) {
+//                    case "up": attackArea = new Rectangle(worldX, worldY - 96, 96, 96); break;
+//                    case "down": attackArea = new Rectangle(worldX, worldY + 96, 96, 96); break;
+//                    case "left": attackArea = new Rectangle(worldX - 96, worldY, 96, 96); break;
+//                    case "right": attackArea = new Rectangle(worldX + 96, worldY, 96, 96); break;
+//                }
+//
+//                // Checa se o ataque acertou algum monstro
+//                gp.collisionCheck.checkPlayerMonster(this, gp.monster);
+//            } else {
+//                attacking = false;
+//            }
+//
+//            //CHECK TILE COLLISION
+//            collisionOn = false;
+//            gp.collisionCheck.checkTile(this);
+//
+//            //CHECK OBJECT COLLISION
+//            int objIndex = gp.collisionCheck.checkObject(this);
+//
+//            pickUpObjectP1(objIndex);
+//
+//            //CHECK NPC COLLISION
+//            int npcIndex = gp.collisionCheck.checkEntity(this, gp.npc);
+//            interactNPC(npcIndex);
+//
+//            //SE COLLISION = FALSE, PLAYER PODE MOVER
+//            if(collisionOn == false){
+//                switch(direction){
+//                    case "up":
+//                        worldY -= speed;
+//                        break;
+//                    case "down":
+//                        worldY += speed;
+//                        break;
+//                    case "left":
+//                        worldX -= speed;
+//                        break;
+//                    case "right":
+//                        worldX += speed;
+//                        break;
+//                }
+//            }
+//            // SISTEMA DE INVENCIBILIDADE
+//            if (invincible) {
+//                invincibleCounter++;
+//                if (invincibleCounter > 60) { // 60 frames = 1 segundo de invencibilidade
+//                    invincible = false;
+//                    invincibleCounter = 0;
+//                }
+//            }
+//
+//            //sprites left e right
+//            spriteCounterLR++;
+//            if(spriteCounterLR > 12){
+//                if(spriteNumLR == 1){
+//                    spriteNumLR = 2;
+//                }
+//                else if(spriteNumLR == 2){
+//                    spriteNumLR = 3;
+//                }
+//                else if(spriteNumLR == 3){
+//                    spriteNumLR = 4;
+//                }
+//                else if(spriteNumLR == 4){
+//                    spriteNumLR = 1;
+//                }
+//                spriteCounterLR = 0;
+//            }
+//            //sprites up e down
+//            spriteCounterUPDOWN++;
+//            if(spriteCounterUPDOWN > 9){
+//                if(spriteNumUPDOWN == 1){
+//                    spriteNumUPDOWN = 2;
+//                }
+//                else if(spriteNumUPDOWN == 2){
+//                    spriteNumUPDOWN = 3;
+//                }
+//                else if(spriteNumUPDOWN == 3){
+//                    spriteNumUPDOWN = 4;
+//                }
+//                else if(spriteNumUPDOWN == 4){
+//                    spriteNumUPDOWN = 5;
+//                }
+//                else if(spriteNumUPDOWN == 5){
+//                    spriteNumUPDOWN = 6;
+//                }
+//                else if(spriteNumUPDOWN == 6){
+//                    spriteNumUPDOWN = 7;
+//                }
+//                else if(spriteNumUPDOWN == 7){
+//                    spriteNumUPDOWN = 8;
+//                }
+//                else if(spriteNumUPDOWN == 8){
+//                    spriteNumUPDOWN = 1;
+//                }
+//                spriteCounterUPDOWN = 0;
+//            }
+//        }
+//    }
 
     //INTERAÇÃO P1 COM NPC
     public void interactNPC(int i) {

@@ -1,7 +1,11 @@
 package main;
 
 import entity.Entity;
+import entity.Player1;
+import entity.Player2;
 import object.SuperObject;
+
+import java.awt.*;
 
 public class CollisionChecker {
 
@@ -229,53 +233,79 @@ public class CollisionChecker {
         gp.player2.solidArea.x = gp.player2.solidAreaDefaultX;
         gp.player2.solidArea.y = gp.player2.solidAreaDefaultY;
     }
+    // ATAQUE DO PLAYER 1
+    public void checkPlayerMonster(Player1 p1, Entity[] target) {
+        for (int i = 0; i < target.length; i++) {
+            if (target[i] != null) {
+                // Cria a caixa do ataque baseada na posição do Player
+                Rectangle attackBox = new Rectangle(p1.attackArea.x, p1.attackArea.y, p1.attackArea.width, p1.attackArea.height);
+
+                // Cria a caixa do monstro baseada na posição do Monstro
+                Rectangle monsterBox = new Rectangle(target[i].worldX + target[i].solidArea.x, target[i].worldY + target[i].solidArea.y, target[i].solidArea.width, target[i].solidArea.height);
+
+                // Se o ataque acertou o monstro
+                if (attackBox.intersects(monsterBox)) {
+                    target[i].life--;
+                    gp.playSE(5);
+
+                    if (target[i].life <= 0) {
+                        target[i].dying = true;
+                    }
+                }
+            }
+        }
     }
+
+    // ATAQUE DO PLAYER 2
+    public void checkPlayerMonster(Player2 p2, Entity[] target) {
+        for (int i = 0; i < target.length; i++) {
+            if (target[i] != null) {
+                // A MÁGICA ACONTECE AQUI: Criamos uma caixa nova toda vez
+                Rectangle attackBox = new Rectangle(p2.attackArea.x, p2.attackArea.y, p2.attackArea.width, p2.attackArea.height);
+                Rectangle monsterBox = new Rectangle(target[i].worldX + target[i].solidArea.x, target[i].worldY + target[i].solidArea.y, target[i].solidArea.width, target[i].solidArea.height);
+
+                if (attackBox.intersects(monsterBox)) {
+                    target[i].life--;
+                    gp.playSE(5);
+
+                    if (target[i].life <= 0) {
+                        target[i].dying = true;
+                    }
+                }
+            }
+        }
+    }
+
+//    public void checkPlayerNPC(Entity entity) {
+//        // 1. Player 1
 //        entity.solidArea.x = entity.worldX + entity.solidArea.x;
 //        entity.solidArea.y = entity.worldY + entity.solidArea.y;
-//
-//        //Pega a area de colisão dos players 1 e 2
 //        gp.player1.solidArea.x = gp.player1.worldX + gp.player1.solidArea.x;
 //        gp.player1.solidArea.y = gp.player1.worldY + gp.player1.solidArea.y;
-//        gp.player2.solidArea.x = gp.player2.worldX + gp.player2.solidArea.x;
-//        gp.player2.solidArea.y = gp.player2.worldY + gp.player2.solidArea.y;
 //
-//        switch(entity.direction){
-//            case "up":
-//                entity.solidArea.y -= entity.speed;
-//                if(entity.solidArea.intersects(gp.player1.solidArea) || entity.solidArea.intersects(gp.player2.solidArea)){
-//                    entity.collisionOn = true;
-//                }
-//                break;
-//
-//            case "down":
-//                entity.solidArea.y += entity.speed;
-//                if(entity.solidArea.intersects(gp.player1.solidArea)  || entity.solidArea.intersects(gp.player2.solidArea)){
-//                    entity.collisionOn = true;
-//                }
-//                break;
-//
-//            case "left":
-//                entity.solidArea.x -= entity.speed;
-//                if(entity.solidArea.intersects(gp.player1.solidArea) || entity.solidArea.intersects(gp.player2.solidArea)){
-//                    entity.collisionOn = true;
-//                }
-//                break;
-//
-//            case "right":
-//                entity.solidArea.x += entity.speed;
-//                if(entity.solidArea.intersects(gp.player1.solidArea) || entity.solidArea.intersects(gp.player2.solidArea)){
-//                    entity.collisionOn = true;
-//                }
-//                break;
+//        if (entity.solidArea.intersects(gp.player1.solidArea)) {
+//            entity.collisionOn = true; // Apenas bloqueia, sem tirar vida
 //        }
-//        //resetando...
 //        entity.solidArea.x = entity.solidAreaDefaultX;
 //        entity.solidArea.y = entity.solidAreaDefaultY;
 //        gp.player1.solidArea.x = gp.player1.solidAreaDefaultX;
 //        gp.player1.solidArea.y = gp.player1.solidAreaDefaultY;
+//
+//        // 2. Player 2
+//        entity.solidArea.x = entity.worldX + entity.solidArea.x;
+//        entity.solidArea.y = entity.worldY + entity.solidArea.y;
+//        gp.player2.solidArea.x = gp.player2.worldX + gp.player2.solidArea.x;
+//        gp.player2.solidArea.y = gp.player2.worldY + gp.player2.solidArea.y;
+//
+//        if (entity.solidArea.intersects(gp.player2.solidArea)) {
+//            entity.collisionOn = true;
+//        }
+//        entity.solidArea.x = entity.solidAreaDefaultX;
+//        entity.solidArea.y = entity.solidAreaDefaultY;
 //        gp.player2.solidArea.x = gp.player2.solidAreaDefaultX;
 //        gp.player2.solidArea.y = gp.player2.solidAreaDefaultY;
-//
 //    }
+
+    }
 
 

@@ -131,110 +131,91 @@ public class Player2 extends Entity{
     }
 
     public void update(){
-        //PLAYER 2 MOVIMENTACAO:
-        if(keyP2.upPressed == true || keyP2.downPressed == true ||
-                keyP2.leftPressed == true|| keyP2.rightPressed == true){
-            if(keyP2.upPressed == true){
-                direction = "up";
-            }
-            else if(keyP2.downPressed == true){
-                direction = "down";
-            }
-            else if(keyP2.leftPressed == true){
-                direction = "left";
-            }
-            else if(keyP2.rightPressed == true){
-                direction = "right";
+        // --- SISTEMA DE ATAQUE ---
+        // O ataque tem prioridade e NÃO deixa o personagem andar
+        if (keyP2.attackPressed) {
+            attacking = true;
+
+            // Define a hitbox do ataque baseada na direção
+            switch (direction) {
+                case "up": attackArea = new Rectangle(worldX, worldY - 96, 96, 96); break;
+                case "down": attackArea = new Rectangle(worldX, worldY + 96, 96, 96); break;
+                case "left": attackArea = new Rectangle(worldX - 96, worldY, 96, 96); break;
+                case "right": attackArea = new Rectangle(worldX + 96, worldY, 96, 96); break;
             }
 
-            //CHECK TILE COLLISION
-            collisionOn = false;
-            gp.collisionCheck.checkTile(this);
+            // Checa se o ataque acertou algum monstro
+            gp.collisionCheck.checkPlayerMonster(this, gp.monster);
 
-            //CHECK OBJECT COLLISION
-            int objIndex = gp.collisionCheck.checkObject(this);
-            pickUpObjectP2(objIndex);
+            // TRAVA DE ATAQUE: Impede que ele bata infinitas vezes por segundo
+            keyP2.attackPressed = false;
 
-            //CHECK NPC COLLISION
-            int npcIndex = gp.collisionCheck.checkEntity(this, gp.npc);
-            interactNPC(npcIndex);
+        } else {
+            // Se não estiver atacando, ele pode andar normalmente
+            attacking = false;
 
-            //SE COLLISION = FALSE, PLAYER PODE MOVER
-            if(collisionOn == false){
-                switch(direction){
-                    case "up":
-                        worldY -= speed;
-                        break;
-                    case "down":
-                        worldY += speed;
-                        break;
-                    case "left":
-                        worldX -= speed;
-                        break;
-                    case "right":
-                        worldX += speed;
-                        break;
-                }
-            }
+            // Movimento e colisões
+            if(keyP2.upPressed == true || keyP2.downPressed == true ||
+                    keyP2.leftPressed == true || keyP2.rightPressed == true){
 
-            // SISTEMA DE INVENCIBILIDADE
-            if (invincible) {
-                invincibleCounter++;
-                if (invincibleCounter > 60) { // 60 frames = 1 segundo de invencibilidade
-                    invincible = false;
-                    invincibleCounter = 0;
-                }
-            }
+                if(keyP2.upPressed == true) direction = "up";
+                else if(keyP2.downPressed == true) direction = "down";
+                else if(keyP2.leftPressed == true) direction = "left";
+                else if(keyP2.rightPressed == true) direction = "right";
 
-            //sprites left e right
-            spriteCounterLR++;
-            if(spriteCounterLR > 12){
-                if(spriteNumLR == 1){
-                    spriteNumLR = 2;
+                //CHECK TILE COLLISION
+                collisionOn = false;
+                gp.collisionCheck.checkTile(this);
+                int objIndex = gp.collisionCheck.checkObject(this);
+                pickUpObjectP2(objIndex);
+                int npcIndex = gp.collisionCheck.checkEntity(this, gp.npc);
+                interactNPC(npcIndex);
+
+                //SE COLLISION = FALSE, PLAYER PODE MOVER
+                if(collisionOn == false){
+                    switch(direction){
+                        case "up": worldY -= speed; break;
+                        case "down": worldY += speed; break;
+                        case "left": worldX -= speed; break;
+                        case "right": worldX += speed; break;
+                    }
                 }
-                else if(spriteNumLR == 2){
-                    spriteNumLR = 3;
+
+                //sprites left e right
+                spriteCounterLR++;
+                if(spriteCounterLR > 12){
+                    if(spriteNumLR == 1) spriteNumLR = 2;
+                    else if(spriteNumLR == 2) spriteNumLR = 3;
+                    else if(spriteNumLR == 3) spriteNumLR = 4;
+                    else if(spriteNumLR == 4) spriteNumLR = 1;
+                    spriteCounterLR = 0;
                 }
-                else if(spriteNumLR == 3){
-                    spriteNumLR = 4;
+                //sprites up e down
+                spriteCounterUPDOWN++;
+                if(spriteCounterUPDOWN > 9){
+                    if(spriteNumUPDOWN == 1) spriteNumUPDOWN = 2;
+                    else if(spriteNumUPDOWN == 2) spriteNumUPDOWN = 3;
+                    else if(spriteNumUPDOWN == 3) spriteNumUPDOWN = 4;
+                    else if(spriteNumUPDOWN == 4) spriteNumUPDOWN = 5;
+                    else if(spriteNumUPDOWN == 5) spriteNumUPDOWN = 6;
+                    else if(spriteNumUPDOWN == 6) spriteNumUPDOWN = 7;
+                    else if(spriteNumUPDOWN == 7) spriteNumUPDOWN = 8;
+                    else if(spriteNumUPDOWN == 8) spriteNumUPDOWN = 1;
+                    spriteCounterUPDOWN = 0;
                 }
-                else if(spriteNumLR == 4){
-                    spriteNumLR = 1;
-                }
-                spriteCounterLR = 0;
-            }
-            //sprites up e down
-            spriteCounterUPDOWN++;
-            if(spriteCounterUPDOWN > 9){
-                if(spriteNumUPDOWN == 1){
-                    spriteNumUPDOWN = 2;
-                }
-                else if(spriteNumUPDOWN == 2){
-                    spriteNumUPDOWN = 3;
-                }
-                else if(spriteNumUPDOWN == 3){
-                    spriteNumUPDOWN = 4;
-                }
-                else if(spriteNumUPDOWN == 4){
-                    spriteNumUPDOWN = 5;
-                }
-                else if(spriteNumUPDOWN == 5){
-                    spriteNumUPDOWN = 6;
-                }
-                else if(spriteNumUPDOWN == 6){
-                    spriteNumUPDOWN = 7;
-                }
-                else if(spriteNumUPDOWN == 7){
-                    spriteNumUPDOWN = 8;
-                }
-                else if(spriteNumUPDOWN == 8){
-                    spriteNumUPDOWN = 1;
-                }
-                spriteCounterUPDOWN = 0;
             }
         }
 
+        // SISTEMA DE INVENCIBILIDADE
+        if (invincible) {
+            invincibleCounter++;
+            if (invincibleCounter > 60) {
+                invincible = false;
+                invincibleCounter = 0;
+            }
+        }
     }
+
     //INTERAÇÃO P2 COM NPC
     public void interactNPC(int i) {
         if(i != 999) {

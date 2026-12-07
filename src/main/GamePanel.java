@@ -214,7 +214,7 @@ public class GamePanel extends JPanel implements Runnable{
 
         }
         // --- LOGICA DO JOGO (PLAYSTATE) ---
-        if(gameState == playState){
+        if(gameState == playState) {
             // PLAYER 1
             player1.update();
 
@@ -234,7 +234,7 @@ public class GamePanel extends JPanel implements Runnable{
             player2.update();
             // TELETRANSPORTE DO PLAYER 2 PARA PERTO DO PLAYER 1
             if (keyP2.teleportPressed) {
-                player2.worldX = player1.worldX + charSize/6;
+                player2.worldX = player1.worldX + charSize / 6;
                 player2.worldY = player1.worldY;
 
                 keyP2.teleportPressed = false;
@@ -243,15 +243,19 @@ public class GamePanel extends JPanel implements Runnable{
             limitPlayer2ToScreen();
 
             // NPC
-            for(int i = 0; i < npc.length; i++){
-                if(npc[i] != null){
+            for (int i = 0; i < npc.length; i++) {
+                if (npc[i] != null) {
                     npc[i].update();
                 }
             }
             //MONSTRO
-            for(int i = 0; i < monster.length; i++){
-                if(monster[i] != null){
-                    monster[i].update();
+            for (int i = 0; i < monster.length; i++) {
+                if (monster[i] != null) {
+                    if (monster[i].alive) {
+                        monster[i].update();
+                    } else {
+                        monster[i] = null; // Remove o monstro morto do array
+                    }
                 }
             }
         }
