@@ -53,7 +53,7 @@ public class Player1 extends Entity{
         if (currentCharacter.equals("Guerreiro")) {
             maxLife = 3;
         } else {
-            maxLife = 1; // Ladino e Mago
+            maxLife = 2; // Ladino e Mago
         }
         life = maxLife;
     }
@@ -138,7 +138,11 @@ public class Player1 extends Entity{
     }
 
     public void update(){
-            // --- SISTEMA DE ATAQUE ---
+        if (life <= 0) {
+            gp.ui.gameOver = true;
+            return; // Impede que ele continue se movendo
+        }
+        // --- SISTEMA DE ATAQUE ---
             // O ataque tem prioridade e NÃO deixa o personagem andar
             if (keyP1.attackPressed) {
                 attacking = true;

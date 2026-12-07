@@ -28,7 +28,8 @@ public class UI {
     int messageCounter = 0;
     public boolean gameFinished = false;
     public String currentDialogue = "";
-
+    public BufferedImage imagemGameOver;
+    public boolean gameOver = false;
     double playTime = 0;
     DecimalFormat dFormat = new DecimalFormat("#0.00");
 
@@ -47,6 +48,13 @@ public class UI {
             e.printStackTrace();
             System.out.println("Erro ao carregar a imagem de final de jogo!");
         }
+        // --- GAME OVER ---
+        try {
+            imagemGameOver = ImageIO.read(getClass().getResourceAsStream("/menu/game_over.png"));
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.out.println("Erro ao carregar a imagem de Game Over!");
+        }
     }
 
     public void showMessage(String text){
@@ -61,6 +69,25 @@ public class UI {
         g2.setFont(ataria_30);
         g2.setColor(Color.white);
 
+        // GAME OVER
+        if(gameOver == true){
+            // Desenha a imagem de fundo ocupando a tela toda
+            if (imagemGameOver != null) {
+                g2.drawImage(imagemGameOver, 0, 0, gp.screenWidth, gp.screenHeight, null);
+            } else {
+                g2.setColor(Color.black);
+                g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
+            }
+
+            // Texto informando como voltar ao menu
+            g2.setFont(g2.getFont().deriveFont(Font.BOLD, 25F));
+            g2.setColor(Color.WHITE); // Ou uma cor que contraste bem com a sua imagem
+            String texto = "Pressione ENTER ou 1 para voltar ao menu";
+            int x = getXforCenteredText(texto);
+            g2.drawString(texto, x, gp.screenHeight - 50);
+
+            return; // Para o desenho aqui, não desenha o resto do jogo por baixo
+        }
         // GAME FINISHED
         if(gameFinished == true){
 

@@ -102,7 +102,7 @@ public class GamePanel extends JPanel implements Runnable{
             System.out.println("Erro: não foi possível carregar a IMAGEM do menu. Verifique o caminho /menu/pawventure.jpg");
         }
     }
-    
+
     public void setupGame (){
         aSetter.setObject();
         aSetter.setNPC();
@@ -111,7 +111,7 @@ public class GamePanel extends JPanel implements Runnable{
         // AGORA O JOGO COMEÇA NA TELA DE TÍTULO, NÃO DIRETO NO JOGO
         gameState = titleState; //gameState = playState;
     }
-    
+
     //INICIALIZANDO A THREAD
     public void startGameThread() {
         //passando a classe GamePanel para esse(this) construtor
@@ -152,114 +152,104 @@ public class GamePanel extends JPanel implements Runnable{
     public void update(){
         // --- LOGICA DA TELA DE TÍTULO (MENU) ---
         if (gameState == titleState) {
-            // --- VEZ DO PLAYER 1 ESCOLHER ---
+            // ... (seu código do menu, que está certinho) ...
             if (turnToSelect == 1) {
-                if (keyP1.upPressed) {
-                    menuSelectionP1--;
-                    if (menuSelectionP1 < 0) menuSelectionP1 = 2;
-                    keyP1.upPressed = false;
-                }
-                if (keyP1.downPressed) {
-                    menuSelectionP1++;
-                    if (menuSelectionP1 > 2) menuSelectionP1 = 0;
-                    keyP1.downPressed = false;
-                }
-
-                // Confirma a escolha do P1 (Tecla "1" ou Enter)
+                if (keyP1.upPressed) { menuSelectionP1--; if (menuSelectionP1 < 0) menuSelectionP1 = 2; keyP1.upPressed = false; }
+                if (keyP1.downPressed) { menuSelectionP1++; if (menuSelectionP1 > 2) menuSelectionP1 = 0; keyP1.downPressed = false; }
                 if (keyP1.onePressed) {
                     if (menuSelectionP1 == 0) selectedCharacterP1 = "Guerreiro";
                     if (menuSelectionP1 == 1) selectedCharacterP1 = "Ladino";
                     if (menuSelectionP1 == 2) selectedCharacterP1 = "Mago";
-
-                    turnToSelect = 2; // Passa a vez para o P2
+                    turnToSelect = 2;
                     keyP1.onePressed = false;
                 }
-            }
-
-            // --- VEZ DO PLAYER 2 ESCOLHER ---
-            else if (turnToSelect == 2) {
-                if (keyP2.upPressed) {
-                    menuSelectionP2--;
-                    if (menuSelectionP2 < 0) menuSelectionP2 = 2;
-                    keyP2.upPressed = false;
-                }
-                if (keyP2.downPressed) {
-                    menuSelectionP2++;
-                    if (menuSelectionP2 > 2) menuSelectionP2 = 0;
-                    keyP2.downPressed = false;
-                }
-
-                // Confirma a escolha do P2 (Tecla Enter)
+            } else if (turnToSelect == 2) {
+                if (keyP2.upPressed) { menuSelectionP2--; if (menuSelectionP2 < 0) menuSelectionP2 = 2; keyP2.upPressed = false; }
+                if (keyP2.downPressed) { menuSelectionP2++; if (menuSelectionP2 > 2) menuSelectionP2 = 0; keyP2.downPressed = false; }
                 if (keyP2.enterPressed) {
                     if (menuSelectionP2 == 0) selectedCharacterP2 = "Guerreiro";
                     if (menuSelectionP2 == 1) selectedCharacterP2 = "Ladino";
                     if (menuSelectionP2 == 2) selectedCharacterP2 = "Mago";
 
-                    // Aplica os personagens escolhidos
                     player1.setCharacter(selectedCharacterP1);
                     player2.setCharacter(selectedCharacterP2);
-
-                    // Reseta posições
                     player1.setDefaultValues();
                     player2.setDefaultValues();
 
-                    // Começa o jogo!
                     gameState = playState;
-
-                    // Limpa teclas
                     keyP2.enterPressed = false;
-                    turnToSelect = 1; // Reseta para o próximo jogo
+                    turnToSelect = 1;
                 }
             }
-
         }
-        // --- LOGICA DO JOGO (PLAYSTATE) ---
-        if(gameState == playState) {
-            // PLAYER 1
-            player1.update();
 
-            // CÂMERA
-            cameraX = player1.worldX + charSize / 2;
-            cameraY = player1.worldY + charSize / 2;
+            // --- LOGICA DO JOGO (PLAYSTATE) ---
+            if(gameState == playState) {
 
-            cameraX = Math.max(screenWidth / 2,
-                    Math.min(cameraX, worldWidth - screenWidth / 2));
+                //GAME OVER
+                if (ui.gameOver) {
+                    // Se o jogador apertar Enter ou 1, volta pro menu
+                    if (keyP1.onePressed || keyP2.enterPressed) {
+                        ui.gameOver = false;
+                        gameState = titleState;
 
-            cameraY = Math.max(screenHeight / 2,
-                    Math.min(cameraY, worldHeight - screenHeight / 2));
+                        // Reseta a vida e as posições
+                        player1.setDefaultLife();
+                        player1.setDefaultValues();
+                        player2.setDefaultLife();
+                        player2.setDefaultValues();
 
-            limitPlayer1ToScreen();
-
-            // PLAYER 2
-            player2.update();
-            // TELETRANSPORTE DO PLAYER 2 PARA PERTO DO PLAYER 1
-            if (keyP2.teleportPressed) {
-                player2.worldX = player1.worldX + charSize / 6;
-                player2.worldY = player1.worldY;
-
-                keyP2.teleportPressed = false;
-            }
-
-            limitPlayer2ToScreen();
-
-            // NPC
-            for (int i = 0; i < npc.length; i++) {
-                if (npc[i] != null) {
-                    npc[i].update();
+                        // Limpa as teclas para não bugar o menu
+                        keyP1.onePressed = false;
+                        keyP2.enterPressed = false;
+                    }
+                    return; // Para o jogo de rodar enquanto estiver no Game Over!
                 }
-            }
-            //MONSTRO
-            for (int i = 0; i < monster.length; i++) {
-                if (monster[i] != null) {
-                    if (monster[i].alive) {
-                        monster[i].update();
-                    } else {
-                        monster[i] = null; // Remove o monstro morto do array
+
+                // Se o jogo terminou em vitória, também para
+                if (ui.gameFinished) {
+                    return;
+                }
+
+                // --- SE NÃO ACABOU, O JOGO RODA NORMALMENTE AQUI ---
+                player1.update();
+
+                // CÂMERA
+                cameraX = player1.worldX + charSize / 2;
+                cameraY = player1.worldY + charSize / 2;
+                cameraX = Math.max(screenWidth / 2, Math.min(cameraX, worldWidth - screenWidth / 2));
+                cameraY = Math.max(screenHeight / 2, Math.min(cameraY, worldHeight - screenHeight / 2));
+
+                limitPlayer1ToScreen();
+
+                // PLAYER 2
+                player2.update();
+                if (keyP2.teleportPressed) {
+                    player2.worldX = player1.worldX + charSize / 6;
+                    player2.worldY = player1.worldY;
+                    keyP2.teleportPressed = false;
+                }
+                limitPlayer2ToScreen();
+
+                // NPC
+                for (int i = 0; i < npc.length; i++) {
+                    if (npc[i] != null) {
+                        npc[i].update();
+                    }
+                }
+                //MONSTRO
+                for (int i = 0; i < monster.length; i++) {
+                    if (monster[i] != null) {
+                        if (monster[i].alive) {
+                            monster[i].update();
+                        } else {
+                            monster[i] = null; // Remove o monstro morto do array
+                        }
                     }
                 }
             }
         }
-    }
+
 
     private void limitPlayer2ToScreen(){
         int minX = cameraX - screenWidth / 2;
@@ -355,64 +345,68 @@ public class GamePanel extends JPanel implements Runnable{
         }
         // --- TELA DO JOGO (PLAYSTATE) ---
         else {
-            tileM.draw(g2); // Chão
+            if(!ui.gameFinished && !ui.gameOver){
+                tileM.draw(g2); // Chão
 
-            // OBJECTS
-            for (int i = 0; i < obj.length; i++) {
-                if (obj[i] != null) {
-                    obj[i].draw(g2, this);
-                }
-            }
-
-            // NPC
-            for (int i = 0; i < npc.length; i++) {
-                if (npc[i] != null) {
-                    npc[i].draw(g2);
-                }
-            }
-            //MONSTRO
-            for (int i = 0; i < monster.length; i++) {
-                if (monster[i] != null) {
-                    monster[i].draw(g2);
-                }
-            }
-
-            // PLAYERS
-            player1.draw(g2);
-            player2.draw(g2);
-
-            // UI
-            ui.draw(g2);
-
-            //DESENHANDO VIDA (CORAÇÕES)
-            if(!ui.gameFinished){
-                // 1. Vidas do Player 1 (Canto superior esquerdo, abaixo das chaves)
-                int xP1 = tileSize / 2;
-                int yP1 = tileSize + 30; // Desenha um pouco mais pra baixo da chave
-
-                for (int i = 0; i < player1.maxLife; i++) {
-                    if (i < player1.life) {
-                        // Coração Cheio
-                        g2.drawImage(heart.image, xP1, yP1, null);
-                    } else {
-                        // Coração Vazio
-                        g2.drawImage(heart.image3, xP1, yP1, null);
+                // OBJECTS
+                for (int i = 0; i < obj.length; i++) {
+                    if (obj[i] != null) {
+                        obj[i].draw(g2, this);
                     }
-                    xP1 += tileSize + 10; // Pula para o lado pro próximo coração
                 }
 
-                // 2. Vidas do Player 2 (Canto superior direito)
-                int xP2 = screenWidth - (tileSize * 4); // Puxa pro lado direito
-                int yP2 = tileSize + 30;
-
-                for (int i = 0; i < player2.maxLife; i++) {
-                    if (i < player2.life) {
-                        g2.drawImage(heart.image, xP2, yP2, null);
-                    } else {
-                        g2.drawImage(heart.image3, xP2, yP2, null);
+                // NPC
+                for (int i = 0; i < npc.length; i++) {
+                    if (npc[i] != null) {
+                        npc[i].draw(g2);
                     }
-                    xP2 += tileSize + 10;
                 }
+                //MONSTRO
+                for (int i = 0; i < monster.length; i++) {
+                    if (monster[i] != null) {
+                        monster[i].draw(g2);
+                    }
+                }
+
+                // PLAYERS
+                player1.draw(g2);
+                player2.draw(g2);
+
+                // UI
+                ui.draw(g2);
+
+                //DESENHANDO VIDA (CORAÇÕES)
+                if(!ui.gameFinished){
+                    // 1. Vidas do Player 1 (Canto superior esquerdo, abaixo das chaves)
+                    int xP1 = tileSize / 2;
+                    int yP1 = tileSize + 30; // Desenha um pouco mais pra baixo da chave
+
+                    for (int i = 0; i < player1.maxLife; i++) {
+                        if (i < player1.life) {
+                            // Coração Cheio
+                            g2.drawImage(heart.image, xP1, yP1, null);
+                        } else {
+                            // Coração Vazio
+                            g2.drawImage(heart.image3, xP1, yP1, null);
+                        }
+                        xP1 += tileSize + 10; // Pula para o lado pro próximo coração
+                    }
+
+                    // 2. Vidas do Player 2 (Canto superior direito)
+                    int xP2 = screenWidth - (tileSize * 4); // Puxa pro lado direito
+                    int yP2 = tileSize + 30;
+
+                    for (int i = 0; i < player2.maxLife; i++) {
+                        if (i < player2.life) {
+                            g2.drawImage(heart.image, xP2, yP2, null);
+                        } else {
+                            g2.drawImage(heart.image3, xP2, yP2, null);
+                        }
+                        xP2 += tileSize + 10;
+                    }
+                }
+            }else {
+                ui.draw(g2);
             }
 
         }

@@ -17,7 +17,7 @@ public class Monster extends Entity {
 
         direction = "down";
         speed = 1;
-        maxLife = 2; // quantas batidas o monstro aguenta
+        maxLife = 1; // quantas batidas o monstro aguenta
         life = maxLife;
 
         // --- HITBOX DO MONSTRO (Sprite 96x96) ---
