@@ -61,6 +61,7 @@ public class GamePanel extends JPanel implements Runnable{
     public Player2 player2 = new Player2(this, keyP2);
     public SuperObject obj[] = new SuperObject[10];//podemos apresentar(display) até 10 objs ao msm tempo
     public Entity npc[] = new Entity[10];
+    public Entity monster[] = new Entity[20];
     public OBJ_Heart heart = new OBJ_Heart(this);
     //GAME STATE
     public int gameState;
@@ -105,6 +106,7 @@ public class GamePanel extends JPanel implements Runnable{
     public void setupGame (){
         aSetter.setObject();
         aSetter.setNPC();
+        aSetter.setMonster();
         playMusic(0);
         // AGORA O JOGO COMEÇA NA TELA DE TÍTULO, NÃO DIRETO NO JOGO
         gameState = titleState; //gameState = playState;
@@ -209,39 +211,7 @@ public class GamePanel extends JPanel implements Runnable{
                     turnToSelect = 1; // Reseta para o próximo jogo
                 }
             }
-//            // Navegação (Cima)
-//            if (keyP1.upPressed) {
-//                menuSelection--;
-//                if (menuSelection < 0) menuSelection = 2; // Volta pro Mago
-//                keyP1.upPressed = false;
-//            }
-//            // Navegação (Baixo)
-//            if (keyP1.downPressed) {
-//                menuSelection++;
-//                if (menuSelection > 2) menuSelection = 0; // Volta pro Guerreiro
-//                keyP1.downPressed = false;
-//            }
-//
-//            // Confirmação (Enter ou a tecla "one" do P1)
-//            if (keyP1.onePressed) {
-//                if (menuSelection == 0) selectedCharacter = "Guerreiro";
-//                if (menuSelection == 1) selectedCharacter = "Ladino";
-//                if (menuSelection == 2) selectedCharacter = "Mago";
-//
-//                // Aplica a escolha nos players
-//                player1.setCharacter(selectedCharacter);
-//                player2.setCharacter(selectedCharacter); // Se quiser um menu separado pro P2, pode mudar depois
-//
-//                // Reseta posições
-//                player1.setDefaultValues();
-//                player2.setDefaultValues();
-//
-//                // Começa o jogo!
-//                gameState = playState;
-//
-//                // Limpa as teclas para não bugar ao entrar no jogo
-//                keyP1.onePressed = false;
-//            }
+
         }
         // --- LOGICA DO JOGO (PLAYSTATE) ---
         if(gameState == playState){
@@ -276,6 +246,12 @@ public class GamePanel extends JPanel implements Runnable{
             for(int i = 0; i < npc.length; i++){
                 if(npc[i] != null){
                     npc[i].update();
+                }
+            }
+            //MONSTRO
+            for(int i = 0; i < monster.length; i++){
+                if(monster[i] != null){
+                    monster[i].update();
                 }
             }
         }
@@ -388,6 +364,12 @@ public class GamePanel extends JPanel implements Runnable{
             for (int i = 0; i < npc.length; i++) {
                 if (npc[i] != null) {
                     npc[i].draw(g2);
+                }
+            }
+            //MONSTRO
+            for (int i = 0; i < monster.length; i++) {
+                if (monster[i] != null) {
+                    monster[i].draw(g2);
                 }
             }
 

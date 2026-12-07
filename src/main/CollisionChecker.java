@@ -188,53 +188,94 @@ public class CollisionChecker {
     }
 
     public void checkPlayer(Entity entity){
-        //Get entity's solid area position
+        // 1. Player 1
         entity.solidArea.x = entity.worldX + entity.solidArea.x;
         entity.solidArea.y = entity.worldY + entity.solidArea.y;
-
-        //Pega a area de colisão dos players 1 e 2
         gp.player1.solidArea.x = gp.player1.worldX + gp.player1.solidArea.x;
         gp.player1.solidArea.y = gp.player1.worldY + gp.player1.solidArea.y;
-        gp.player2.solidArea.x = gp.player2.worldX + gp.player2.solidArea.x;
-        gp.player2.solidArea.y = gp.player2.worldY + gp.player2.solidArea.y;
 
-        switch(entity.direction){
-            case "up":
-                entity.solidArea.y -= entity.speed;
-                if(entity.solidArea.intersects(gp.player1.solidArea) || entity.solidArea.intersects(gp.player2.solidArea)){
-                    entity.collisionOn = true;
-                }
-                break;
+        if (entity.solidArea.intersects(gp.player1.solidArea)) {
+            entity.collisionOn = true;
 
-            case "down":
-                entity.solidArea.y += entity.speed;
-                if(entity.solidArea.intersects(gp.player1.solidArea)  || entity.solidArea.intersects(gp.player2.solidArea)){
-                    entity.collisionOn = true;
-                }
-                break;
-
-            case "left":
-                entity.solidArea.x -= entity.speed;
-                if(entity.solidArea.intersects(gp.player1.solidArea) || entity.solidArea.intersects(gp.player2.solidArea)){
-                    entity.collisionOn = true;
-                }
-                break;
-
-            case "right":
-                entity.solidArea.x += entity.speed;
-                if(entity.solidArea.intersects(gp.player1.solidArea) || entity.solidArea.intersects(gp.player2.solidArea)){
-                    entity.collisionOn = true;
-                }
-                break;
+            // Se o Player 1 não for invencível, toma dano!
+            if (!gp.player1.invincible) {
+                gp.player1.life--;
+                gp.player1.invincible = true;
+                gp.playSE(5); // Toca um som (se tiver)
+            }
         }
-        //resetando...
         entity.solidArea.x = entity.solidAreaDefaultX;
         entity.solidArea.y = entity.solidAreaDefaultY;
         gp.player1.solidArea.x = gp.player1.solidAreaDefaultX;
         gp.player1.solidArea.y = gp.player1.solidAreaDefaultY;
+
+        // 2. Player 2
+        entity.solidArea.x = entity.worldX + entity.solidArea.x;
+        entity.solidArea.y = entity.worldY + entity.solidArea.y;
+        gp.player2.solidArea.x = gp.player2.worldX + gp.player2.solidArea.x;
+        gp.player2.solidArea.y = gp.player2.worldY + gp.player2.solidArea.y;
+
+        if (entity.solidArea.intersects(gp.player2.solidArea)) {
+            entity.collisionOn = true;
+
+            if (!gp.player2.invincible) {
+                gp.player2.life--;
+                gp.player2.invincible = true;
+                gp.playSE(5);
+            }
+        }
+        entity.solidArea.x = entity.solidAreaDefaultX;
+        entity.solidArea.y = entity.solidAreaDefaultY;
         gp.player2.solidArea.x = gp.player2.solidAreaDefaultX;
         gp.player2.solidArea.y = gp.player2.solidAreaDefaultY;
-
     }
+    }
+//        entity.solidArea.x = entity.worldX + entity.solidArea.x;
+//        entity.solidArea.y = entity.worldY + entity.solidArea.y;
+//
+//        //Pega a area de colisão dos players 1 e 2
+//        gp.player1.solidArea.x = gp.player1.worldX + gp.player1.solidArea.x;
+//        gp.player1.solidArea.y = gp.player1.worldY + gp.player1.solidArea.y;
+//        gp.player2.solidArea.x = gp.player2.worldX + gp.player2.solidArea.x;
+//        gp.player2.solidArea.y = gp.player2.worldY + gp.player2.solidArea.y;
+//
+//        switch(entity.direction){
+//            case "up":
+//                entity.solidArea.y -= entity.speed;
+//                if(entity.solidArea.intersects(gp.player1.solidArea) || entity.solidArea.intersects(gp.player2.solidArea)){
+//                    entity.collisionOn = true;
+//                }
+//                break;
+//
+//            case "down":
+//                entity.solidArea.y += entity.speed;
+//                if(entity.solidArea.intersects(gp.player1.solidArea)  || entity.solidArea.intersects(gp.player2.solidArea)){
+//                    entity.collisionOn = true;
+//                }
+//                break;
+//
+//            case "left":
+//                entity.solidArea.x -= entity.speed;
+//                if(entity.solidArea.intersects(gp.player1.solidArea) || entity.solidArea.intersects(gp.player2.solidArea)){
+//                    entity.collisionOn = true;
+//                }
+//                break;
+//
+//            case "right":
+//                entity.solidArea.x += entity.speed;
+//                if(entity.solidArea.intersects(gp.player1.solidArea) || entity.solidArea.intersects(gp.player2.solidArea)){
+//                    entity.collisionOn = true;
+//                }
+//                break;
+//        }
+//        //resetando...
+//        entity.solidArea.x = entity.solidAreaDefaultX;
+//        entity.solidArea.y = entity.solidAreaDefaultY;
+//        gp.player1.solidArea.x = gp.player1.solidAreaDefaultX;
+//        gp.player1.solidArea.y = gp.player1.solidAreaDefaultY;
+//        gp.player2.solidArea.x = gp.player2.solidAreaDefaultX;
+//        gp.player2.solidArea.y = gp.player2.solidAreaDefaultY;
+//
+//    }
 
-}
+

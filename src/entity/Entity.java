@@ -33,6 +33,9 @@ public class Entity {
 
     public boolean collisionOn = false;
 
+    public boolean invincible = false;
+    public int invincibleCounter = 0;
+
     public int actionLockCounter = 0;
 
     String dialogues[] = new String[20];

@@ -84,7 +84,9 @@ public class NPC_cat extends Entity {
     public void setDialogues() {
         dialogues[0] = "Miau Miau! \nOlá aventureiro!";
         dialogues[1] = "Você precisa de ajuda? \nEu posso te ajudar!";
-        dialogues[2] = "Você precisa de uma chave \npara abrir a porta!";
+        dialogues[2] = "Você precisa de uma chave \npara abrir a porta! \nLadino não precisa de chave!";
+        dialogues[3] = "Derrote os adversários que ficarem no seu caminho! \nVá atrás do Osso Sagrado, Miau!";
+        dialogues[4] = "Cuidado! Enconstar no monstro faz você perder vida! Miauuu";
         
     }
    

@@ -177,6 +177,15 @@ public class Player2 extends Entity{
                 }
             }
 
+            // SISTEMA DE INVENCIBILIDADE
+            if (invincible) {
+                invincibleCounter++;
+                if (invincibleCounter > 60) { // 60 frames = 1 segundo de invencibilidade
+                    invincible = false;
+                    invincibleCounter = 0;
+                }
+            }
+
             //sprites left e right
             spriteCounterLR++;
             if(spriteCounterLR > 12){
