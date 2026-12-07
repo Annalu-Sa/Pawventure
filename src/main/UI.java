@@ -21,7 +21,6 @@ public class UI {
 
     Font ataria_30;
     BufferedImage keyImage;
-    BufferedImage ossoSagrado;
     BufferedImage imagemFinal; // <-- NOVA IMAGEM DE FUNDO FINAL
 
     public boolean messageOn = false;
@@ -37,15 +36,12 @@ public class UI {
         this.gp = gp;
 
         ataria_30 = new Font("Ataria", Font.BOLD, 30);
+
         OBJ_Key key = new OBJ_Key(gp);
         keyImage = key.image;
 
-        OBJ_OssoSagrado osso = new OBJ_OssoSagrado(gp);
-        ossoSagrado = osso.image;
-
         // --- CARREGANDO A IMAGEM DE FINAL DE JOGO ---
         try {
-            // Certifique-se de que o nome do arquivo bate com o da pasta resources
             imagemFinal = ImageIO.read(getClass().getResourceAsStream("/menu/final_homenagem.jpg"));
         } catch (IOException e) {
             e.printStackTrace();
@@ -142,26 +138,22 @@ public class UI {
         // PLAY STATE
         else if(gp.gameState == gp.playState){
 
-            // CHAVES
-            g2.drawImage(keyImage, gp.tileSize/2, gp.tileSize/4,
-                    gp.tileSize+10, gp.tileSize+10, null);
+            // --- CHAVES DO PLAYER 1 ---
+            g2.drawImage(keyImage, 20, 20, 48, 48, null);
+            g2.drawString("P1: " + gp.player1.hasKeyp1, 60, 50);
 
-            g2.drawString("P1: " + gp.player1.hasKeyp1, 72, 50);
+            // --- CHAVES DO PLAYER 2 ---
+            // Jogando a chave do P2 mais para a direita (x=580)
+            g2.drawImage(keyImage, 580, 20, 48, 48, null);
+            g2.drawString("P2: " + gp.player2.hasKeyp2, 620, 50);
 
-            g2.drawImage(keyImage, 600, 8,
-                    gp.tileSize+10, gp.tileSize+10, null);
-
-            g2.drawString("P2: " + gp.player2.hasKeyp2, 650, 50);
-
-            // TEMPO DE JOGO
+            // --- TEMPO DE JOGO ---
             playTime += (double)1/60;
-
             g2.drawString("Tempo: " + dFormat.format(playTime),
                     gp.tileSize*5, gp.tileSize);
 
-            // MESSAGE
+            // --- MESSAGE ---
             if(messageOn == true){
-
                 g2.setFont(g2.getFont().deriveFont(15F));
                 g2.drawString(message, 260, 500);
 

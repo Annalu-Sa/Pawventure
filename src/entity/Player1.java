@@ -41,13 +41,33 @@ public class Player1 extends Entity{
     public void setCharacter(String type) {
         this.currentCharacter = type;
         getPlayerImage(); // Recarrega as imagens do personagem escolhido
+        setDefaultLife();
+        if (currentCharacter.equals("Mago")) {
+            speed = 6; // Mago é mais rápido, tem pés leves devido a sua magia
+        } else {
+            speed = 4; // Guerreiro e Ladino
+        }
+    }
+
+    public void setDefaultLife() {
+        if (currentCharacter.equals("Guerreiro")) {
+            maxLife = 3;
+        } else {
+            maxLife = 1; // Ladino e Mago
+        }
+        life = maxLife;
     }
 
     public void setDefaultValues(){//set p1 default position
         worldX = gp.tileSize * 22;
         worldY = gp.tileSize * 20;
-        speed = 4;
         direction = "down";
+        // Definir a velocidade inicial com base no personagem padrão
+        if (currentCharacter.equals("Mago")) {
+            speed = 6;
+        } else {
+            speed = 4;
+        }
     }
 
     public void getPlayerImage(){
@@ -332,16 +352,21 @@ public class Player1 extends Entity{
                     break;
 
                 case "Door":
-                    if(hasKeyp1 > 0){
+                    if(hasKeyp1 > 0  || currentCharacter.equals("Ladino")){
                         gp.playSE(3);
                         gp.obj[i] = null;
-                        hasKeyp1--;
+
+                        //só gasta chave se NÃO for ladino
+                        if (hasKeyp1 > 0 && !currentCharacter.equals("Ladino")) {
+                            hasKeyp1--;
+                        }
                         gp.ui.showMessage("Porta destrancada!");
                     }else{
                         gp.ui.showMessage("Porta trancada, precisa de chave!");
                     }
                     break;
-                case "Chest":
+
+                case "OssoSagrado":
                     hasBoneP1 = true;
                     gp.ui.gameFinished = true;
                     gp.stopMusic();

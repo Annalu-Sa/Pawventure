@@ -3,6 +3,7 @@ package main;
 import entity.Entity;
 import entity.Player1;
 import entity.Player2;
+import object.OBJ_Heart;
 import tile.TileManager;
 import object.SuperObject;
 
@@ -60,6 +61,7 @@ public class GamePanel extends JPanel implements Runnable{
     public Player2 player2 = new Player2(this, keyP2);
     public SuperObject obj[] = new SuperObject[10];//podemos apresentar(display) até 10 objs ao msm tempo
     public Entity npc[] = new Entity[10];
+    public OBJ_Heart heart = new OBJ_Heart(this);
     //GAME STATE
     public int gameState;
     public final int titleState = 0;
@@ -395,6 +397,38 @@ public class GamePanel extends JPanel implements Runnable{
 
             // UI
             ui.draw(g2);
+
+            //DESENHANDO VIDA (CORAÇÕES)
+            if(!ui.gameFinished){
+                // 1. Vidas do Player 1 (Canto superior esquerdo, abaixo das chaves)
+                int xP1 = tileSize / 2;
+                int yP1 = tileSize + 30; // Desenha um pouco mais pra baixo da chave
+
+                for (int i = 0; i < player1.maxLife; i++) {
+                    if (i < player1.life) {
+                        // Coração Cheio
+                        g2.drawImage(heart.image, xP1, yP1, null);
+                    } else {
+                        // Coração Vazio
+                        g2.drawImage(heart.image3, xP1, yP1, null);
+                    }
+                    xP1 += tileSize + 10; // Pula para o lado pro próximo coração
+                }
+
+                // 2. Vidas do Player 2 (Canto superior direito)
+                int xP2 = screenWidth - (tileSize * 4); // Puxa pro lado direito
+                int yP2 = tileSize + 30;
+
+                for (int i = 0; i < player2.maxLife; i++) {
+                    if (i < player2.life) {
+                        g2.drawImage(heart.image, xP2, yP2, null);
+                    } else {
+                        g2.drawImage(heart.image3, xP2, yP2, null);
+                    }
+                    xP2 += tileSize + 10;
+                }
+            }
+
         }
 
         // DEBUG (Fim) - Fica FORA do else para funcionar em todas as telas!

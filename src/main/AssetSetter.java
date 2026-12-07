@@ -43,13 +43,13 @@ public class AssetSetter {
         gp.obj[5].worldX = 10 * gp.tileSize;//coluna
         gp.obj[5].worldY = 13 * gp.tileSize;//fileira
 
-        gp.obj[6] = new OBJ_Chest(gp);
-        gp.obj[6].worldX = 10 * gp.tileSize;//coluna
-        gp.obj[6].worldY = 7 * gp.tileSize;//fileira
+//        gp.obj[6] = new OBJ_Chest(gp);
+//        gp.obj[6].worldX = 10 * gp.tileSize;//coluna
+//        gp.obj[6].worldY = 7 * gp.tileSize;//fileira
 
-//        gp.obj[7] = new OBJ_OssoSagrado();
-//        gp.obj[7].worldX = 10 * gp.tileSize;//coluna
-//        gp.obj[7].worldY = 7 * gp.tileSize;//fileira
+        gp.obj[7] = new OBJ_OssoSagrado(gp);
+        gp.obj[7].worldX = 10 * gp.tileSize;//coluna
+        gp.obj[7].worldY = 10 * gp.tileSize;//fileira
     }
     public void setNPC(){
         gp.npc[0] = new NPC_cat(gp);

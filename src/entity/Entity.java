@@ -13,6 +13,7 @@ public class Entity {
     public int worldX, worldY; //posição do personagem no mapa mundo
     public int speed;
 
+
     public int spriteCounterUPDOWN = 0;
     public int spriteNumUPDOWN = 1;
 
@@ -36,6 +37,10 @@ public class Entity {
 
     String dialogues[] = new String[20];
     int dialogueIndex = 0;
+
+    //VIDA DO PERSONAGEM!
+    public int maxLife;
+    public int life;
 
     public Entity(GamePanel gp) {
         this.gp = gp;

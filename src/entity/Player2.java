@@ -39,13 +39,33 @@ public class Player2 extends Entity{
     public void setCharacter(String type) {
         this.currentCharacter = type;
         getPlayerImage();
+        setDefaultLife();
+        if (currentCharacter.equals("Mago")) {
+            speed = 6; // Mago é mais rápido, tem pés leves devido a sua magia
+        } else {
+            speed = 4; // Guerreiro e Ladino
+        }
+    }
+
+    public void setDefaultLife() {
+        if (currentCharacter.equals("Guerreiro")) {
+            maxLife = 3;
+        } else {
+            maxLife = 1; // Ladino e Mago
+        }
+        life = maxLife;
     }
 
     public void setDefaultValues(){
         worldX = gp.tileSize * 24;
         worldY = gp.tileSize * 20;
-        speed = 4;
         direction = "down";
+        // Definir a velocidade inicial com base no personagem padrão
+        if (currentCharacter.equals("Mago")) {
+            speed = 6;
+        } else {
+            speed = 4;
+        }
     }
 
     public void getPlayerImage() {
@@ -218,9 +238,6 @@ public class Player2 extends Entity{
     }
 
     public void draw(Graphics2D g2){
-//        //PLAYER 2(P2)
-//        g2.setColor(Color.gray);
-//        g2.fillRect(x, y, gp.charSize, gp.charSize);
         BufferedImage image = null;
 
         switch(direction){
@@ -327,16 +344,23 @@ public class Player2 extends Entity{
                     break;
 
                 case "Door":
-                    if(hasKeyp2 > 0){
+                    // Condição nova para o Ladino
+                    if(hasKeyp2 > 0 || currentCharacter.equals("Ladino")){
                         gp.playSE(3);
                         gp.obj[i] = null;
-                        hasKeyp2--;
+
+                        // Só gasta a chave se o jogador NÃO for o Ladino e tiver chave
+                        if (hasKeyp2 > 0 && !currentCharacter.equals("Ladino")) {
+                            hasKeyp2--;
+                        }
+
                         gp.ui.showMessage("Porta destrancada!");
                     }else{
                         gp.ui.showMessage("Porta trancada, precisa de chave!");
                     }
                     break;
-                case "Chest":
+
+                case "OssoSagrado":
                     hasBoneP2 = true;
                     gp.ui.gameFinished = true;
                     gp.stopMusic();
