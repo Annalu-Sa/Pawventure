@@ -5,22 +5,20 @@
 - Inspirações: The Legend of Zelda 1986 e Chrono Trigger 1995;
 ## História
 Pawventure acompanha dois heróis (ou guerreiro, ou ladino, ou mago) em uma jornada épica para recuperar o Osso Sagrado e restaurar a harmonia do Reino do Bosque. 
-Sauron, o lorde das sombras, roubou o Osso Sagrado com o objetivo de mergulhar o Reino do Bosque no medo e escuridão. Então, a Rainha Idril convoca 2 heróis (players 
-1 e 2) para recuperar o Osso Sagrado e restaurar a paz.
+Sauron, o lorde das sombras, roubou o Osso Sagrado com o objetivo de mergulhar o Reino do Bosque no medo e escuridão. Então, os heróis partem na jornada de enfrentar os pássaros roxos e resgatar o Osso Sagrado.
 ## Personagens
 ### Guerreiro
 - Nome: Théo
-- Descrição: combate corpo a corpo, alta defesa (tank).
-- Modifica qual regra: tem a passiva Escudo Leal que pode ser usada 1x por batalha; com ela o personagem assume o dano que seria recebido pelo aliano.
+- Descrição: carrega uma espada e um escudo.
+- Modifica qual regra: tem um coração de vida a mais que as outras classes, totalizando 3 corações.
 ### Ladino
 - Nome: Tobias
-- Descrição: especialista em furtividade, agilidade e é sagaz.
-- Modifica qual regra: passiva Patas Ligeiras -> sua fuga de batalha sempre funciona.
+- Descrição: usa uma bandana no pescoço.
+- Modifica qual regra: abre portas sem necessidade de chave.
 ### Mago
 - Nome: Tito
-- Descrição: estudioso das artes arcanas, sabe magias de ataque e cura.
-- Modifica qual regra: passiva Proteção Arcana -> a cada 2 turnos de batalha, cria automaticamente um escudo para o aliado de duração de 1 turno que bloqueia o dano 
-recebido pelo aliado (caso ele receba dano enquanto estiver com o escudo).
+- Descrição: usa capa e chapéu de mago.
+- Modifica qual regra: devido a sua magia, se move mais rapidamente, tem 6 de velocidade enquanto os outros tem 4,
 ## Batalhas (em desenvolvimento)
 ### Se for por turno:
 - Por turno;
